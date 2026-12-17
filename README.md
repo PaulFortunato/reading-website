@@ -13,15 +13,28 @@ ready to be hosted on GitHub Pages. No build step: every page is a plain `index.
 - `tools/` — the scripts that produced this copy (`update.sh` re-captures the live site)
 - `.nojekyll` — tells GitHub Pages to serve the files as-is
 
-## What does not work without Wix
+## What replaces Wix's services
 
-These need Wix's servers and are static pictures of themselves in this copy:
+- **Contact form** (Contact page): opens the visitor's email app with a message to
+  admin@readingbooksinitiative.com, pre-filled from the form.
+- **"Make a donation"** box (home page) and the **PayPal "Donate" button**: send donors to
+  PayPal (one-time gift, or a yearly gift as a PayPal subscription).
+- **Booking**: Wix's booking system is gone. The 2025 booking pages stay up; their buttons
+  now lead to the Activities & Events page, where people register by email.
+- The map on the event pages still loads from Wix.
 
-- The **contact form** (Contact page) and the **"Make a donation"** form on the home page
-- **Booking / event registration** (Book Online, event pages, "Book Now")
-- The map on the event pages still loads from Wix
+## Phones
 
-The **PayPal "Donate" button** has been rebuilt as a standard PayPal form and works.
+Wix served phones a separate mobile site, which this copy does not have. The pages use the
+device's width, and the "Phones and small tablets" section of `css/static-fixes.css`
+stacks Wix's desktop grid into one column below 760px.
+
+## Editing
+
+The HTML files are now the master copy. `tools/update.sh` re-captures the old Wix site, so
+running it would overwrite later edits (such as the event listings). Site-wide repairs live in
+`tools/post-fix.pl` (safe to re-run), `css/static-fixes.css` and `js/site.js`; keep the copies
+in `tools/` the same as the ones in `css/` and `js/`.
 
 ## Publishing on GitHub Pages (later)
 

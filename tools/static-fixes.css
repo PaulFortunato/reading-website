@@ -24,3 +24,229 @@ html:not(.js) [id^="comp-"] {
 .paypal-donate {
   margin: 0;
 }
+
+/* Readable text: body copy at least 16px (Wix set some paragraphs and the footer to 14–15px). */
+.wixui-rich-text [style*="font-size:14px"],
+.wixui-rich-text [style*="font-size:15px"],
+.b218Fe {
+  font-size: 16px !important;
+}
+
+/* Activities & Events page: the event lists changed length (December 2026). Wix sized these
+   sections for the old lists (fixed minimum heights, and a negative bottom margin that
+   tucked empty space under the next section), so let them fit the new content. */
+[data-mesh-id="comp-msf3kf4uinlineContent-gridContainer"],
+[data-mesh-id="comp-msf3kf4y4inlineContent-gridContainer"],
+[data-mesh-id="comp-mtt4su07inlineContent-gridContainer"] {
+  min-height: 0 !important;
+}
+[data-mesh-id="comp-mtt4stziinlineContent-gridContainer"] {
+  margin-bottom: 0 !important;
+}
+[data-mesh-id="comp-msf3kf4y4inlineContent-gridContainer"] {
+  padding-bottom: 60px;
+}
+
+/* ---------------------------------------------------------------------------
+   Phones and small tablets.
+   Wix gave phones a separate mobile site; this copy only has the desktop layout,
+   a 980px grid that places each block with fixed margins. On narrow screens,
+   stack the blocks of every grid in one column, full width, in page order.
+   --------------------------------------------------------------------------- */
+@media (max-width: 760px) {
+  #site-root,
+  #masterPage,
+  [id^="pageBackground_"],
+  [id^="comp-"],
+  #SITE_HEADER,
+  #SITE_FOOTER {
+    min-width: 0 !important;
+  }
+  /* Full-width backgrounds drawn at 980px */
+  .wixui-page,
+  [id^="pageBackground_"] > *,
+  #SITE_HEADER > *,
+  #SITE_FOOTER > *,
+  #SITE_HEADER .H2MmBb,
+  #SITE_HEADER .CmHRsG {
+    width: 100% !important;
+    left: 0 !important;
+    margin-left: 0 !important;
+  }
+
+  /* The page is a grid of header / page / footer rows with fixed heights: let them grow.
+     The header scrolls away on phones rather than covering a third of the screen. */
+  #masterPage {
+    grid-template-rows: none !important;
+    grid-auto-rows: auto !important;
+  }
+  #SITE_HEADER {
+    position: relative !important;
+    height: auto !important;
+  }
+
+  /* Every Wix grid becomes a single column. */
+  [data-mesh-id$="inlineContent"] {
+    width: 100% !important;
+  }
+  [data-mesh-id$="-gridContainer"] {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+    height: auto !important;
+  }
+  [data-mesh-id$="-gridContainer"] > *,
+  [data-mesh-id$="-gridContainer"] > interact-element > * {
+    position: relative !important;
+    left: 0 !important;
+    top: 0 !important;
+    margin: 0 20px 20px !important;
+    width: auto !important;
+    max-width: calc(100% - 40px) !important;
+    align-self: stretch !important;
+  }
+  /* Blocks whose contents now stack (containers, text, pictures) grow to fit them;
+     buttons, menus and icon bars keep their own height. */
+  [data-mesh-id$="-gridContainer"] > :has([data-mesh-id]),
+  [data-mesh-id$="-gridContainer"] > interact-element > :has([data-mesh-id]),
+  [data-mesh-id$="-gridContainer"] > .wixui-rich-text,
+  [data-mesh-id$="-gridContainer"] > .wixui-image {
+    height: auto !important;
+    min-height: 0 !important;
+  }
+  [data-mesh-id$="-gridContainer"] > interact-element {
+    display: block;
+  }
+  /* Sections and column strips run edge to edge; only their contents get side margins. */
+  [data-mesh-id$="-gridContainer"] > section,
+  [data-mesh-id$="-gridContainer"] > interact-element > section {
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+  [data-mesh-id$="-gridContainer"] > section:first-child,
+  .wixui-column-strip__column [data-mesh-id$="-gridContainer"] > :first-child {
+    margin-top: 32px !important;
+  }
+  .wixui-column-strip [data-testid="columns"] {
+    flex-direction: column !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  .wixui-column-strip__column {
+    width: 100% !important;
+    flex-basis: auto !important;
+  }
+  .wixui-column-strip__column [data-mesh-id$="-gridContainer"] > :last-child {
+    margin-bottom: 40px !important;
+  }
+
+  /* Images scale to the column. */
+  .wixui-image img,
+  .wixui-image wow-image,
+  .wixui-image [data-testid="linkElement"],
+  .wixui-image > div {
+    width: 100% !important;
+    height: auto !important;
+    position: static !important;
+  }
+  .wixui-image img {
+    max-width: 100%;
+    object-fit: cover;
+  }
+
+  /* Repeaters (lists of event cards): one card per row, as wide as the column. */
+  .wixui-repeater > *,
+  .wixui-repeater > * > *,
+  .wixui-repeater > * > * > *:not([id]),
+  .wixui-repeater [id*="__item"]:not([id*="__item"] [id*="__item"]) {
+    width: 100% !important;
+    min-width: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  .wixui-repeater [id*="__item"]:not([id*="__item"] [id*="__item"]):has([data-mesh-id]) {
+    height: auto !important;
+  }
+
+  /* Podcast page: the video player and its playlist sit side by side; stack them. */
+  ._9Mk0v,
+  [data-mesh-id$="-gridContainer"] > :has(._9Mk0v) {
+    height: auto !important;
+  }
+  ._9Mk0v {
+    flex-direction: column !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 20px 0 !important;
+  }
+  ._9Mk0v > * {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  /* …and its playlist lists every video, one under another. */
+  [class*="-grid-layout-items"] {
+    grid-auto-flow: row !important;
+    grid-template-columns: 1fr !important;
+    grid-template-rows: none !important;
+    grid-auto-rows: auto !important;
+    overflow: visible !important;
+    width: 100% !important;
+    height: auto !important;
+  }
+  [class*="-grid-layout-items"] > * {
+    width: 100% !important;
+  }
+
+  /* Event pages: the event title is set at 60px by Wix's event widget. */
+  [data-hook="event-title"] {
+    font-size: 36px !important;
+    line-height: 1.15 !important;
+  }
+
+  /* Decorative circles that sit behind photos on desktop would stack as empty shapes. */
+  .wixui-image:has(img[src$="61cf18dad6cc.png"]),
+  .wixui-image:has(img[src$="8489c44f8411.png"]) {
+    display: none !important;
+  }
+
+  /* Big display text sized for a phone. Wix sets these sizes inline, up to 75px. */
+  .wixui-rich-text [style*="font-size:75px"],
+  .wixui-rich-text [style*="font-size:58px"],
+  .wixui-rich-text [style*="font-size:56px"],
+  .wixui-rich-text [style*="font-size:53px"] {
+    font-size: 40px !important;
+    line-height: 1.15 !important;
+  }
+  .wixui-rich-text [style*="font-size:47px"],
+  .wixui-rich-text [style*="font-size:40px"],
+  .wixui-rich-text [style*="font-size:38px"] {
+    font-size: 30px !important;
+    line-height: 1.2 !important;
+  }
+  .wixui-rich-text [style*="font-size:35px"] {
+    font-size: 26px !important;
+    line-height: 1.25 !important;
+  }
+
+  /* Menus wrap onto more lines instead of running off the screen. */
+  .wixui-dropdown-menu,
+  .wixui-dropdown-menu nav,
+  .wixui-dropdown-menu ul[id$="itemsContainer"] {
+    width: 100% !important;
+    height: auto !important;
+    position: relative !important;
+  }
+  .wixui-dropdown-menu ul[id$="itemsContainer"] {
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 0 4px;
+  }
+  .wixui-dropdown-menu li.wixui-dropdown-menu__item {
+    width: auto !important;
+  }
+  .wixui-dropdown-menu li[id$="__more__"] {
+    display: none !important;
+  }
+}

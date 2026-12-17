@@ -13,7 +13,6 @@ document.addEventListener('DOMContentLoaded', function () {
   initSkipLink();
   initContactForm();
   initDonationForm();
-  initBookButtons();
   initVideoButtons();
   initShareButtons();
 });
@@ -132,13 +131,6 @@ function initDonationForm() {
     document.body.appendChild(form);
     form.submit();
     form.remove();
-  });
-}
-
-// "Book Now" buttons on the event pages went to Wix's booking system: send visitors to the Contact page.
-function initBookButtons() {
-  [].forEach.call(document.querySelectorAll('button[data-hook^="book-button"]'), function (b) {
-    b.addEventListener('click', function () { window.location.href = SITE_ROOT + 'contact-8/'; });
   });
 }
 
