@@ -367,3 +367,34 @@
   border-radius: 50%;
   background: var(--act-amber);
 }
+
+/* --- Home page "Join Our Next Reading" box (index.html) -------------------- */
+.act--home {
+  padding-top: 56px;
+  padding-bottom: 24px;
+}
+.act-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin: 8px 0 0;
+}
+.act-actions .act-button {
+  margin-top: 0;
+}
+.act-link {
+  color: var(--act-amber) !important;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.act-link:hover {
+  color: var(--act-forest) !important;
+}
+/* Wix places home page sections on a fixed grid, which would push the box to the
+   bottom. Stack that container's sections in page order instead. */
+:has(> .act--home) {
+  display: flex !important;
+  flex-direction: column;
+}
