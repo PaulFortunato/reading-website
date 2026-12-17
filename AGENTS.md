@@ -19,8 +19,9 @@ in this folder. Follow them on every task.
   details, prices, addresses or contact information.
 - After a visible change, show a screenshot of the result so they can see it without opening
   anything.
-- When they say they want to "update the site", "put it online" or "publish", explain in one
-  line what that means (see Publishing) and ask before doing it.
+- The owner thinks of saving in two ways: **save locally** (on this computer only) and **publish
+  website** (which updates the live website). Never use the words "commit", "push", "branch"
+  or "merge" with them. See Publishing for what each one means and when to ask.
 
 ## Map of the site
 
@@ -120,17 +121,31 @@ a photo. If any of the required items are missing, ask for them before editing.
 - Use one fixed port (8765). If it is busy, say so rather than silently picking another.
 - Stop only servers you started.
 
-## Publishing
+## Publishing (saving locally and publishing the website)
+
+The owner does not use the words "commit" or "push". Use their words, never the git terms,
+when talking to them:
+
+| The owner says | What it means | What you do |
+| --- | --- | --- |
+| **Save locally** (or "save a version", "keep this") | Keep a saved checkpoint of the change on this computer only. The public website does not change. | Commit the files for that change with a plain-English message. Do not push. |
+| **Publish website** (or "publish", "put it online", "update the site", "save to GitHub") | Send the saved change to GitHub, which updates the public website a few minutes later. | Commit if not already done, push to `main`, then check the live page. |
 
 - The live site, www.readingbooksinitiative.com, is served by GitHub Pages from the `main`
-  branch of the GitHub repository in `origin`. Saving a file here changes only this computer;
-  the public site changes only when a commit is pushed to `main`, usually a few minutes later.
-- Do not commit or push unless the owner asks in this conversation. When a change is done
-  and checked, ask whether they want it published. If they say yes: commit only the files for
-  that change with a plain-English message, push to `main`, then open the live page after a
-  few minutes and confirm the change is there.
-- Before committing, look at `git status`. If there are other unfinished, unrelated changes,
-  tell the owner and ask whether to include them.
+  branch of the GitHub repository in `origin`. Editing a file here changes only this computer;
+  the public site changes only when the change is published (pushed to `main`).
+- Do not save locally or publish the website unless the owner asks in this conversation. When a change
+  is done and checked, ask in one plain question, for example: "Do you want to save this on
+  your computer only, or publish the website so it shows online?"
+- Saving locally: include only the files for that change, with a short plain-English message
+  describing what changed on the site.
+- Publishing the website: make sure the change ends up on `main` (if you are working on another
+  branch, bring the change into `main` first and tell the owner in plain words). Then open the
+  live page after a few minutes and confirm the change is there.
+- Before saving, look at `git status`. If there are other unfinished, unrelated changes,
+  tell the owner in plain words what they are and ask whether to include them.
+- When reporting back, say "saved on this computer" or "website published; it will update
+  online in a few minutes", not "committed" or "pushed".
 - Never edit or delete `CNAME` or `.nojekyll`; the live site needs them.
 
 ## Scope
@@ -188,10 +203,11 @@ anything you add.
 4. For events: check dates, weekdays and times match what the owner gave you, upcoming events
    are soonest first and past events are most recent first.
 5. Tell the owner in plain words what changed, show a screenshot, list the files touched,
-   and say plainly if something could not be checked. Then ask whether to publish it.
+   and say plainly if something could not be checked. Then ask whether to save it locally
+   or publish the website (see Publishing).
 
 ## Safety
 
 - Before overwriting or deleting a file, look at it first; ask before deleting anything you
   did not create.
-- Do not commit, push or publish unless the owner asks.
+- Do not save locally or publish the website (commit or push) unless the owner asks.
