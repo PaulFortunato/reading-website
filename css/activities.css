@@ -1,0 +1,369 @@
+/* ===========================================================================
+   Activities & Events page (copy-of-activities/): hand-written cards that
+   replace Wix's Upcoming Events, Past Events and Services sections.
+   Uses the palette from css/modern.css (--rbi-*), with fallbacks.
+   =========================================================================== */
+
+.act {
+  --act-paper: var(--rbi-paper, #faf6ee);
+  --act-card: #fffdf8;
+  --act-ink: var(--rbi-ink, #1e2620);
+  --act-muted: var(--rbi-muted, #4f5a50);
+  --act-amber: var(--rbi-amber, #9c5b24);
+  --act-forest: var(--rbi-forest, #1f2b24);
+  --act-line: rgba(30, 38, 32, 0.12);
+  --act-shadow: 0 1px 2px rgba(30, 38, 32, 0.06), 0 14px 34px -18px rgba(30, 38, 32, 0.3);
+  --act-serif: fraunces, Georgia, "Times New Roman", serif;
+  --act-sans: wfont_9c60e7_66e03b925280484cac6d3678b5b9d798, wf_66e03b925280484cac6d3678b, orig_dm_sans_24_pt_regular, "Helvetica Neue", Arial, sans-serif;
+
+  background: var(--act-paper);
+  color: var(--act-ink);
+  font-family: var(--act-sans);
+  font-size: 17px;
+  line-height: 1.55;
+  padding: 72px 24px;
+  position: relative;
+}
+.act + .act {
+  padding-top: 8px;
+}
+.act *,
+.act *::before,
+.act *::after {
+  box-sizing: border-box;
+}
+.act__inner {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+/* Section heading row */
+.act__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--act-line);
+  padding-bottom: 14px;
+  margin-bottom: 32px;
+}
+.act h2 {
+  font-family: var(--act-serif);
+  font-weight: 400;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+.act__count {
+  color: var(--act-muted);
+  font-size: 0.95rem;
+  margin: 0;
+}
+.act h3 {
+  font-family: var(--act-serif);
+  font-weight: 500;
+  font-size: 1.35rem;
+  line-height: 1.25;
+  margin: 0 0 4px;
+}
+.act p {
+  margin: 0 0 10px;
+}
+.act a {
+  color: var(--act-amber);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+.act a:hover {
+  color: var(--act-ink);
+}
+
+/* Shared card */
+.act-card {
+  background: var(--act-card);
+  border: 1px solid var(--act-line);
+  border-radius: 18px;
+  box-shadow: var(--act-shadow);
+}
+
+/* Date badge */
+.act-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 92px;
+  min-height: 100px;
+  border-radius: 14px;
+  background: var(--act-forest);
+  color: #fffdf8;
+  text-align: center;
+  line-height: 1.1;
+  padding: 10px 6px;
+}
+.act-date__month {
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.act-date__day {
+  font-family: var(--act-serif);
+  font-size: 2.4rem;
+  margin: 2px 0;
+}
+.act-date__year {
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+/* Small labelled facts: time, place, cost */
+.act-facts {
+  list-style: none;
+  margin: 12px 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.act-facts li {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: 10px;
+}
+.act-facts b {
+  color: var(--act-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding-top: 0.2em;
+}
+.act-sub {
+  color: var(--act-muted);
+  font-style: italic;
+}
+.act-note {
+  color: var(--act-muted);
+  font-size: 1rem;
+}
+.act-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--act-amber);
+  margin-bottom: 6px;
+}
+
+/* --- Upcoming --------------------------------------------------------------- */
+.act-featured {
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
+  padding: 28px;
+  border-left: 6px solid var(--act-amber);
+}
+.act-featured .act-date {
+  background: var(--act-amber);
+  width: 104px;
+  min-height: 112px;
+}
+.act-featured h3 {
+  font-size: 1.75rem;
+}
+.act-button {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: var(--act-forest);
+  color: #fffdf8 !important;
+  font-weight: 600;
+  text-decoration: none !important;
+  transition: background 0.2s ease;
+}
+.act-button:hover {
+  background: var(--act-amber);
+}
+
+/* --- Past events ------------------------------------------------------------ */
+.act-past {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.act-event {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  height: 100%;
+}
+.act-event__photo {
+  position: relative;
+  flex: none;
+  align-self: flex-start;
+  width: 120px;
+}
+.act-event__photo img {
+  display: block;
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 14px;
+}
+.act-event__photo .act-date {
+  position: absolute;
+  left: 50%;
+  bottom: -14px;
+  transform: translateX(-50%);
+  width: auto;
+  min-height: 0;
+  flex-direction: row;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  box-shadow: 0 4px 10px -4px rgba(0, 0, 0, 0.4);
+}
+.act-event__photo .act-date__day {
+  font-family: inherit;
+  font-size: inherit;
+  margin: 0;
+}
+.act-event__photo .act-date__month,
+.act-event__photo .act-date__year {
+  font-size: inherit;
+  letter-spacing: 0.04em;
+  opacity: 1;
+}
+.act-event__body {
+  min-width: 0;
+}
+.act-event h3 {
+  font-size: 1.25rem;
+}
+.act-event .act-facts {
+  font-size: 1rem;
+}
+
+/* --- Services --------------------------------------------------------------- */
+.act-services {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.act-service {
+  overflow: hidden;
+  height: 100%;
+}
+.act-service img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 310 / 220;
+  object-fit: cover;
+}
+.act-service__body {
+  padding: 20px 22px 24px;
+}
+.act-service h3 {
+  margin-bottom: 8px;
+}
+.act-service p {
+  font-size: 1rem;
+  margin: 0;
+}
+
+/* --- Narrower screens ----------------------------------------------------- */
+@media (max-width: 900px) {
+  .act-past {
+    grid-template-columns: 1fr;
+  }
+  .act-services {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+  }
+}
+@media (max-width: 560px) {
+  .act {
+    padding: 48px 16px;
+  }
+  .act__head {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .act-featured {
+    flex-direction: column;
+    gap: 18px;
+    padding: 22px 20px;
+  }
+  .act-featured .act-date {
+    flex-direction: row;
+    gap: 8px;
+    width: auto;
+    min-height: 0;
+    padding: 8px 16px;
+    border-radius: 999px;
+  }
+  .act-featured .act-date__day {
+    font-family: inherit;
+    font-size: inherit;
+    margin: 0;
+  }
+  .act-featured .act-date__month,
+  .act-featured .act-date__year {
+    font-size: inherit;
+  }
+  .act-event {
+    flex-direction: column;
+    gap: 26px;
+    padding: 16px;
+  }
+  .act-event__photo,
+  .act-event__photo img {
+    width: 100%;
+  }
+  .act-event__photo img {
+    height: 160px;
+  }
+  .act-event__photo .act-date {
+    left: 12px;
+    transform: none;
+  }
+  .act-facts li {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+/* Podcast Series: its two themes as a short list */
+.act-service__list {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1rem;
+}
+.act-service__list li {
+  position: relative;
+  padding-left: 18px;
+  margin-bottom: 6px;
+}
+.act-service__list li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.6em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--act-amber);
+}

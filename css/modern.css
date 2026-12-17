@@ -1,0 +1,752 @@
+/* ===========================================================================
+   Modern look — an experimental restyle of the Wix-exported pages.
+   Loaded after css/static-fixes.css on every page. Remove the
+   <link … css/modern.css> line (or this file) to get the original look back.
+
+   Direction: a warm literary magazine. Paper-cream pages, deep green-black
+   ink, a richer amber accent, deep forest hero banners, rounded photos and
+   cards, pill buttons, a translucent sticky header, and roomier text.
+   Fonts are the site's own: Fraunces (headings) and DM Sans (text).
+   =========================================================================== */
+
+/* --- Palette ----------------------------------------------------------------
+   Wix draws everything from numbered theme colors (r,g,b triples).
+   Remapping them here recolors the whole site consistently.            */
+:root {
+  /* paper backgrounds (was white) */
+  --color_11: 250, 246, 238 !important;
+  /* ink: headings and body text (was 61,66,56) */
+  --color_15: 30, 38, 32 !important;
+  --color_37: 30, 38, 32 !important;
+  --color_45: 30, 38, 32 !important;
+  --color_46: 30, 38, 32 !important;
+  /* muted text (was 110,113,106) */
+  --color_14: 79, 90, 80 !important;
+  --color_40: 79, 90, 80 !important;
+  --color_47: 79, 90, 80 !important;
+  /* hairlines and borders (was cool grey) */
+  --color_12: 228, 220, 205 !important;
+  --color_38: 228, 220, 205 !important;
+  --color_42: 228, 220, 205 !important;
+  --color_13: 176, 166, 148 !important;
+  --color_39: 176, 166, 148 !important;
+  /* amber accent: buttons, links, current page (was 181,124,65) */
+  --color_18: 156, 91, 36 !important;
+  --color_41: 156, 91, 36 !important;
+  --color_48: 156, 91, 36 !important;
+  --color_49: 156, 91, 36 !important;
+  --color_52: 156, 91, 36 !important;
+  --color_53: 156, 91, 36 !important;
+  --color_58: 156, 91, 36 !important;
+  --color_59: 156, 91, 36 !important;
+  --color_60: 156, 91, 36 !important;
+  --color_61: 156, 91, 36 !important;
+  /* sage panel (donation band) becomes deep forest (was 116,127,117) */
+  --color_43: 44, 58, 48 !important;
+
+  --rbi-paper: #faf6ee;
+  --rbi-paper-deep: #f3ece0;
+  --rbi-ink: #1e2620;
+  --rbi-muted: #4f5a50;
+  --rbi-amber: #9c5b24;
+  --rbi-amber-light: #d39a5c;
+  --rbi-forest: #1f2b24;
+  --rbi-forest-2: #34463a;
+  --rbi-line: rgba(30, 38, 32, 0.1);
+  --rbi-shadow: 0 1px 2px rgba(30, 38, 32, 0.06), 0 12px 32px -12px rgba(30, 38, 32, 0.22);
+
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto; }
+}
+
+html,
+body,
+#SITE_CONTAINER,
+#site-root {
+  background-color: var(--rbi-paper) !important;
+}
+
+::selection {
+  background: rgba(211, 154, 92, 0.35);
+  color: var(--rbi-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--rbi-amber) !important;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* --- Header -------------------------------------------------------------- */
+#SITE_HEADER .EaoiSu {
+  background-color: rgba(250, 246, 238, 0.86) !important;
+  -webkit-backdrop-filter: saturate(140%) blur(14px);
+  backdrop-filter: saturate(140%) blur(14px);
+}
+/* inner 980px layer: let the full-width one show through */
+#SITE_HEADER .CmHRsG {
+  background-color: transparent !important;
+}
+#SITE_HEADER {
+  border-bottom: 1px solid var(--rbi-line);
+}
+/* Site name */
+#SITE_HEADER .wixui-rich-text a,
+#SITE_HEADER .wixui-rich-text p,
+#SITE_HEADER .wixui-rich-text h1 {
+  font-family: fraunces, serif !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.01em;
+  color: var(--rbi-ink) !important;
+  text-decoration: none !important;
+}
+/* Menu */
+#SITE_HEADER .wixui-dropdown-menu__item p {
+  font-family: wfont_9c60e7_66e03b925280484cac6d3678b5b9d798, wf_66e03b925280484cac6d3678b, orig_dm_sans_24_pt_regular, sans-serif !important;
+  font-size: 13px !important;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rbi-muted) !important;
+  transition: color 0.2s ease;
+}
+#SITE_HEADER .wixui-dropdown-menu__item:hover p,
+#SITE_HEADER .wixui-dropdown-menu__item[data-preview="hover"] p {
+  color: var(--rbi-ink) !important;
+}
+#SITE_HEADER .wixui-dropdown-menu__item[aria-current="page"] p,
+#SITE_HEADER .wixui-dropdown-menu__item[data-state~="selected"] p,
+#SITE_HEADER .wixui-dropdown-menu__item a[aria-current="page"] p {
+  color: var(--rbi-amber) !important;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+}
+/* Dropdown panel */
+.wixui-dropdown-menu__submenu,
+[id$="dropWrapper"] [id$="moreContainer"] {
+  background: var(--rbi-paper) !important;
+  border-radius: 12px;
+  box-shadow: var(--rbi-shadow);
+  overflow: hidden;
+}
+
+/* --- Hero banners ---------------------------------------------------------
+   The column strips that carried Wix's grey-green gradient: home, About Us,
+   Podcasts, Activities (top banner and Services band).                    */
+#comp-kvjzf403,
+#comp-mb8kouzk,
+#comp-mb8jhtzs,
+#comp-msf3kf3b,
+#comp-msf3kf586 {
+  --bg-gradient:
+    radial-gradient(120% 140% at 85% 10%, rgba(211, 154, 92, 0.22) 0%, rgba(211, 154, 92, 0) 45%),
+    linear-gradient(135deg, #1f2b24 0%, #2c3a30 55%, #3d5244 100%) !important;
+  --divider-bottom-color: #faf6ee !important;
+}
+/* Home hero headline: Wix's 75px ran under the photo beside it. */
+@media (min-width: 761px) {
+  #comp-kvl2tw2g {
+    width: 400px !important;
+  }
+  #comp-kvl2tw2g h1,
+  #comp-kvl2tw2g h1 * {
+    font-size: 64px !important;
+    line-height: 1.08 !important;
+  }
+}
+/* Big display headings: lighter, tighter, more editorial */
+.wixui-rich-text h1,
+.wixui-rich-text h2 {
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+.wixui-rich-text h1 *,
+.wixui-rich-text h2 * {
+  letter-spacing: inherit;
+}
+
+/* --- Text ------------------------------------------------------------------ */
+main .wixui-rich-text p,
+main .wixui-rich-text li {
+  line-height: 1.7 !important;
+}
+.wixui-rich-text h3,
+.wixui-rich-text h4,
+.wixui-rich-text h5,
+.wixui-rich-text h6 {
+  letter-spacing: -0.005em;
+  line-height: 1.3 !important;
+}
+main .wixui-rich-text a {
+  color: var(--rbi-amber);
+  text-decoration: underline;
+  text-decoration-color: rgba(156, 91, 36, 0.4);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.2s ease, color 0.2s ease;
+}
+main .wixui-rich-text a:hover {
+  text-decoration-color: currentColor;
+}
+
+/* --- Buttons --------------------------------------------------------------- */
+[class*="StylableButton"][class*="__root"] {
+  border-radius: 999px !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.15) inset, 0 6px 18px -8px rgba(156, 91, 36, 0.6);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease !important;
+}
+[class*="StylableButton"][class*="__root"]:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.15) inset, 0 10px 24px -8px rgba(156, 91, 36, 0.7);
+}
+[class*="StylableButton"] .wixui-button__label {
+  letter-spacing: 0.14em !important;
+  font-weight: 500;
+}
+/* Widget buttons (events, booking, donation) */
+[data-hook^="book-button"],
+[data-hook="book-button-button"],
+.wixui-button {
+  border-radius: 999px !important;
+}
+
+/* --- Pictures and cards ---------------------------------------------------- */
+main .wixui-image img {
+  border-radius: 20px;
+}
+main [data-hook="video-list-thumb-wrapper"],
+main [data-hook="video-list-thumb-wrapper"] img {
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+/* Home page donation card */
+#comp-mb9wpv9d_r_comp-ldw685ny,
+#comp-mb9wpv9d_r_comp-lmrmtf1b {
+  border-radius: 24px;
+}
+#comp-mb9wpv9d_r_comp-ldw685ny {
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+/* Its choice tiles and fields */
+.wixui-selectable-container-input,
+#comp-mb9wpv9d textarea,
+#comp-mb9wpv9d input[type="text"],
+#comp-mb9wpv9d input[type="number"] {
+  border-radius: 12px !important;
+}
+
+/* Contact form fields */
+main form input:not([type="radio"]):not([type="checkbox"]),
+main form textarea {
+  border-radius: 10px !important;
+  background-color: #fff !important;
+}
+
+/* Event widget cards */
+[data-hook="event-list-item"] {
+  border-radius: 18px;
+}
+
+/* --- Footer ---------------------------------------------------------------- */
+#SITE_FOOTER [data-testid="colorUnderlay"] {
+  background:
+    radial-gradient(80% 120% at 10% 0%, rgba(211, 154, 92, 0.14) 0%, rgba(211, 154, 92, 0) 50%),
+    #1a231d !important;
+}
+#SITE_FOOTER .wixui-rich-text,
+#SITE_FOOTER .wixui-rich-text * {
+  color: rgba(250, 246, 238, 0.78) !important;
+}
+#SITE_FOOTER .wixui-rich-text h1,
+#SITE_FOOTER .wixui-rich-text h2,
+#SITE_FOOTER .wixui-rich-text h1 *,
+#SITE_FOOTER .wixui-rich-text h2 * {
+  color: #faf6ee !important;
+}
+#SITE_FOOTER .wixui-rich-text a:hover,
+#SITE_FOOTER .wixui-dropdown-menu__item:hover p {
+  color: var(--rbi-amber-light) !important;
+}
+#SITE_FOOTER .wixui-dropdown-menu__item p {
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 13px !important;
+  color: rgba(250, 246, 238, 0.78) !important;
+}
+
+/* --- Wave dividers under the hero banners -----------------------------------
+   Wix paints them with an SVG whose fill is baked-in white. Use the same SVG
+   as a mask and fill it with the paper colour, so the wave meets the page. */
+.UfnAzj .uf5cBM {
+  background-image: none !important;
+  background-color: var(--rbi-paper);
+  -webkit-mask-image: var(--divider-bottom-image);
+  mask-image: var(--divider-bottom-image);
+  -webkit-mask-size: var(--divider-bottom-size, contain);
+  mask-size: var(--divider-bottom-size, contain);
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+  -webkit-mask-position: 50% 100%;
+  mask-position: 50% 100%;
+}
+
+/* --- Cards in lists (Activities "Services", etc.) --------------------------- */
+.wixui-repeater__item {
+  border-radius: 20px;
+}
+.wixui-repeater__item > [data-hook="bgLayers"],
+.wixui-repeater__item > [data-hook="bgLayers"] * {
+  border-radius: 20px;
+}
+#comp-msf3kf586 .wixui-repeater__item {
+  box-shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.6);
+}
+
+/* --- Wix app widgets: full-width white backgrounds become paper ------------- */
+._9Mk0v,                               /* podcast video player */
+.FQX0ul,                               /* event pages */
+.smWa8GO,                              /* booking service pages */
+.rsDZMy,                               /* event list */
+#comp-mmi967te > [data-hook="bgLayers"] > [data-testid="colorUnderlay"] {  /* Contact page section */
+  background-color: var(--rbi-paper) !important;
+}
+/* Booking list cards stay white, with rounded corners */
+.srCFHfF,
+.s__7kVV4s {
+  border-radius: 20px !important;
+  overflow: hidden;
+}
+
+/* --- Contact page panels ---------------------------------------------------- */
+#comp-mmi967tk1 [data-testid="colorUnderlay"] {
+  border-radius: 24px 24px 0 0;
+}
+#comp-mmi967ty1 [data-testid="colorUnderlay"] {
+  border-radius: 0 0 24px 24px;
+}
+
+/* --- Button colour: Wix hard-codes a lighter amber (181,124,65) on each button,
+   which gives white labels only 3.5:1 contrast. Use the theme amber (5.3:1). */
+#comp-kvl2xv3r [class*="StylableButton"][class*="__root"],
+#comp-mb8jweai [class*="StylableButton"][class*="__root"],
+#comp-mb9wpv9d_r_comp-llkmup4a [class*="StylableButton"][class*="__root"],
+[data-hook="book-button-button"],
+[data-hook="ev-rsvp-button"],
+[data-hook^="book-button-"] {
+  background-color: var(--rbi-amber) !important;
+  border-color: rgb(156, 91, 36) !important;
+}
+#comp-kvl2xv3r [class*="StylableButton"][class*="__root"]:hover,
+#comp-mb8jweai [class*="StylableButton"][class*="__root"]:hover,
+#comp-mb9wpv9d_r_comp-llkmup4a [class*="StylableButton"][class*="__root"]:hover,
+[data-hook="book-button-button"]:hover,
+[data-hook="ev-rsvp-button"]:hover,
+[data-hook^="book-button-"]:hover {
+  background-color: rgb(44, 58, 48) !important;  /* forest */
+  border-color: rgb(44, 58, 48) !important;
+}
+/* Text-style links ("See All") that used the light amber */
+[data-hook="text-button"],
+[data-hook="text-button"] * {
+  color: rgb(156, 91, 36) !important;
+}
+
+/* --- Podcasts page: links to the shows as icon cards ------------------------ */
+#comp-merk2yog.podcast-links-wrap {
+  width: auto !important;
+  left: 0 !important;
+  margin: 0 24px 64px !important;
+  justify-self: stretch !important;
+}
+.podcast-links {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 920px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.podcast-link {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 100%;
+  padding: 18px 20px;
+  border: 1px solid var(--rbi-line);
+  border-radius: 18px;
+  background: #fffdf8;
+  box-shadow: var(--rbi-shadow);
+  color: var(--rbi-ink) !important;
+  text-decoration: none !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.podcast-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 1px 2px rgba(30, 38, 32, 0.08), 0 18px 36px -14px rgba(30, 38, 32, 0.32);
+}
+.podcast-link__icon {
+  flex: none;
+}
+.podcast-link__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.podcast-link__service {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rbi-muted);
+}
+.podcast-link__title {
+  font-family: fraunces, Georgia, serif;
+  font-size: 19px;
+  line-height: 1.25;
+}
+@media (max-width: 760px) {
+  .podcast-links {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+  }
+}
+
+/* --- Home: the PayPal image button is gone; its section needs no room ------- */
+#comp-mbb6tj53 {   /* holds only the hidden PayPal form site.js uses */
+  display: none;
+}
+
+/* --- About page: contact card ---------------------------------------------- */
+.contact-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px 32px;
+  width: calc(100% - 48px);
+  max-width: 820px;
+  justify-self: center;
+  margin: 56px auto;
+  font-family: wfont_9c60e7_66e03b925280484cac6d3678b5b9d798, wf_66e03b925280484cac6d3678b, orig_dm_sans_24_pt_regular, sans-serif;
+  padding: 32px 36px;
+  background: #fffdf8;
+  border: 1px solid var(--rbi-line);
+  border-left: 6px solid var(--rbi-amber);
+  border-radius: 18px;
+  box-shadow: var(--rbi-shadow);
+  box-sizing: border-box;
+}
+.contact-card h2 {
+  font-family: fraunces, Georgia, serif !important;
+  font-weight: 400;
+  font-size: 38px;
+  line-height: 1.1;
+  margin: 0 0 6px;
+  color: var(--rbi-ink);
+}
+.contact-card p {
+  margin: 0;
+  font-size: 17px;
+  color: var(--rbi-muted);
+}
+.contact-card__email {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: var(--rbi-forest);
+  color: #fffdf8 !important;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none !important;
+  transition: background 0.2s ease;
+}
+.contact-card__email:hover {
+  background: var(--rbi-amber);
+}
+@media (max-width: 760px) {
+  .contact-card {
+    width: calc(100% - 32px);
+    margin: 32px 16px;
+    padding: 24px 20px;
+  }
+  .contact-card__email {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* --- Podcasts page: every video as a tidy card in a grid -------------------- */
+#comp-mb8jjs4m,
+#comp-mb8jjs4m ._9Mk0v,
+[data-mesh-id$="-gridContainer"] > :has(._9Mk0v) {
+  height: auto !important;
+}
+#comp-mb8jjs4m [data-hook="action-bar"] {   /* "All Videos" / "All Categories": no longer work */
+  display: none !important;
+}
+#comp-mb8jjs4m [data-hook="grid-content"] {
+  height: auto !important;
+  width: 100% !important;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.comp-mb8jjs4m-grid-layout-items {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  grid-template-rows: none !important;
+  grid-auto-rows: auto !important;
+  gap: 28px !important;
+  overflow: visible !important;
+  height: auto !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 8px 0 !important;
+}
+.comp-mb8jjs4m-grid-layout-items > :empty {   /* Wix's empty slots for videos that were never loaded */
+  display: none !important;
+}
+.comp-mb8jjs4m-grid-layout-items > * {
+  margin: 0 !important;
+  width: auto !important;
+  min-width: 0;
+}
+#comp-mb8jjs4m [data-hook="video-list-thumb-wrapper"],
+#comp-mb8jjs4m [data-hook="video-list-thumb-wrapper"] > div {
+  width: 100% !important;
+  height: 100% !important;
+}
+#comp-mb8jjs4m [data-hook="video-list-thumb-wrapper"] > div {
+  display: flex;
+  flex-direction: column;
+  background: #fffdf8;
+  border: 1px solid var(--rbi-line);
+  border-radius: 18px;
+  box-shadow: var(--rbi-shadow);
+  overflow: hidden;
+  transition: transform 0.2s ease;
+}
+#comp-mb8jjs4m [data-hook="video-list-thumb-wrapper"] > div:hover {
+  transform: translateY(-2px);
+}
+#comp-mb8jjs4m [data-hook="thumbnail-cover"],
+#comp-mb8jjs4m [data-hook="thumbnail-cover"] > div,
+#comp-mb8jjs4m [data-hook="thumbnail-cover"] picture,
+#comp-mb8jjs4m [data-hook="thumbnail-cover"] img {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 16 / 9;
+  border-radius: 0 !important;
+}
+#comp-mb8jjs4m [data-hook="thumbnail-cover"] img {
+  object-fit: cover;
+}
+#comp-mb8jjs4m [data-hook="video-list-thumb-wrapper"] > div > :last-child,
+#comp-mb8jjs4m [data-hook="video-list-thumb-wrapper"] > div > :last-child > div,
+#comp-mb8jjs4m [data-hook="video-list-thumb-wrapper"] > div > :last-child button {
+  width: 100% !important;
+  height: auto !important;
+  flex: 1;
+}
+#comp-mb8jjs4m [data-hook="video-list-thumb-wrapper"] > div > :last-child button {
+  display: block;
+  padding: 16px 20px 20px !important;
+  text-align: left;
+}
+#comp-mb8jjs4m [data-hook="title"] {
+  width: auto !important;
+  margin: 0 0 8px !important;
+  font-size: 19px !important;
+  line-height: 1.3 !important;
+  color: var(--rbi-ink) !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.6em;
+}
+#comp-mb8jjs4m [data-hook="description"] {
+  width: auto !important;
+  font-size: 16px !important;
+  line-height: 1.45 !important;
+  color: var(--rbi-muted) !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+@media (max-width: 1000px) {
+  .comp-mb8jjs4m-grid-layout-items {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 760px) {
+  .comp-mb8jjs4m-grid-layout-items {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+}
+
+/* --- About Us: the book link in the quote sits on a brown photo; amber was unreadable */
+#comp-mb8ky28j a {
+  color: #fffdf8 !important;
+  text-decoration: underline !important;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+#comp-mb8ky28j a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* --- Menus: About Us, Paul Fortunato and Contact are separate tabs now, so
+   size each tab to its text (Wix gave each a fixed width) ------------------ */
+@media (min-width: 761px) {
+  .wixui-dropdown-menu ul[id$="itemsContainer"] {
+    display: flex !important;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+  }
+  #SITE_FOOTER .wixui-dropdown-menu ul[id$="itemsContainer"] {
+    justify-content: center;
+  }
+  .wixui-dropdown-menu li.wixui-dropdown-menu__item {
+    width: auto !important;
+    flex: none;
+    padding: 0 10px !important;
+  }
+  .wixui-dropdown-menu li.wixui-dropdown-menu__item:last-of-type {
+    padding-right: 0 !important;
+  }
+  .wixui-dropdown-menu li[id$="__more__"] {
+    display: none !important;
+  }
+}
+
+/* --- Motion -----------------------------------------------------------------
+   One easing for the whole site: quick start, gentle settle.               */
+:root {
+  --rbi-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Wix's entrance glide (photos and shapes): fade in while sliding a short way,
+   instead of popping in and drifting 150px. js/site.js adds .rbi-enter.   */
+@keyframes rbi-glide-in {
+  from { opacity: 0; transform: translate(calc(var(--motion-translate-x, -48px) * 0.32), var(--motion-translate-y, 0px)); }
+  to   { opacity: var(--comp-opacity, 1); transform: none; }
+}
+.rbi-enter:not([data-motion-enter="done"]) {
+  animation-name: rbi-glide-in !important;
+  animation-duration: 900ms !important;
+  animation-timing-function: var(--rbi-ease) !important;
+  animation-delay: 60ms !important;
+}
+
+/* Cards: fade and rise as they scroll in (js/site.js adds .reveal / .is-revealed). */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 700ms var(--rbi-ease), transform 700ms var(--rbi-ease) !important;
+}
+.reveal.is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hover and focus feedback share the same timing. */
+.podcast-link,
+.contact-card__email,
+.act-button,
+#comp-mb8jjs4m [data-hook="video-list-thumb-wrapper"] > div {
+  transition: transform 0.25s var(--rbi-ease), box-shadow 0.25s var(--rbi-ease), background-color 0.2s ease;
+}
+.podcast-link:focus-visible,
+#comp-mb8jjs4m button:focus-visible {
+  transform: translateY(-2px);
+}
+.contact-card__email:active,
+.act-button:active,
+.podcast-link:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Visitors who ask their device for less motion get none. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .podcast-link:hover,
+  .podcast-link:focus-visible,
+  #comp-mb8jjs4m [data-hook="video-list-thumb-wrapper"] > div:hover {
+    transform: none;
+  }
+}
+
+/* Note shown under an email button after it is clicked (js/site.js) */
+.email-note {
+  flex-basis: 100%;
+  margin: 10px 0 0 !important;
+  font-size: 16px;
+  color: var(--rbi-muted);
+}
+
+/* --- Header: site name on one line; menu spans the content column below it,
+   lined up with the name's left edge (7 tabs no longer fit Wix's 623px box) */
+#comp-mb8j1smv {
+  width: auto !important;
+  white-space: nowrap;
+}
+@media (min-width: 761px) {
+  #comp-kvj5nbk5 {
+    left: 0 !important;
+    width: 980px !important;
+    margin-top: 6px !important;
+  }
+  #SITE_HEADER #comp-kvj5nbk5 ul[id$="itemsContainer"] {
+    justify-content: space-between;
+  }
+  #SITE_HEADER #comp-kvj5nbk5 li.wixui-dropdown-menu__item {
+    padding: 0 !important;
+  }
+  #SITE_HEADER #comp-kvj5nbk5 li.wixui-dropdown-menu__item p {
+    padding: 0 !important;
+  }
+}
+
+/* --- Footer: Spotify / YouTube icons centered under the site name ---------- */
+#comp-kvl29oq8 {
+  --item-margin-inline: 0 5px !important;
+  left: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  justify-self: center !important;
+}
+#comp-kvl29oq8 ul {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+#comp-kvl29oq8 li {
+  margin: 0 !important;
+}
+@media (max-width: 760px) {
+  #comp-kvl29oq8 {
+    width: 100% !important;
+    max-width: none !important;
+  }
+}
