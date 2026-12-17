@@ -3,10 +3,180 @@
 // content when it is off), then wire things up once the page has loaded.
 document.documentElement.classList.add('js');
 
+// Site root, worked out from this script's own address (…/js/site.js), so links work from any page.
+var SITE_ROOT = (document.currentScript && document.currentScript.src || '').replace(/js\/site\.js(?:[?#].*)?$/, '');
+var SITE_EMAIL = 'admin@readingbooksinitiative.com';
+
 document.addEventListener('DOMContentLoaded', function () {
   initDropdowns();
   initEntranceAnimations();
+  initSkipLink();
+  initContactForm();
+  initDonationForm();
+  initBookButtons();
+  initVideoButtons();
+  initShareButtons();
 });
+
+// "Skip to Main Content" is a Wix button: move focus to the main content.
+function initSkipLink() {
+  [].forEach.call(document.querySelectorAll('button'), function (b) {
+    if (b.textContent.trim() !== 'Skip to Main Content') return;
+    b.addEventListener('click', function () {
+      var main = document.querySelector('main');
+      if (!main) return;
+      if (!main.hasAttribute('tabindex')) main.setAttribute('tabindex', '-1');
+      main.focus();
+    });
+  });
+}
+
+// Contact form: Wix posted it to its servers. Open a pre-filled email to the site instead.
+function initContactForm() {
+  [].forEach.call(document.querySelectorAll('form[action^="mailto:"]'), function (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (form.reportValidity && !form.reportValidity()) return;
+      function val(sel) { var el = form.querySelector(sel); return el ? el.value.trim() : ''; }
+      var name = (val('[name="first-name"]') + ' ' + val('[name="last-name"]')).trim();
+      var email = val('[name="email"]');
+      var body = val('textarea') + '\n\n— ' + (name || 'Website visitor') + (email ? ' <' + email + '>' : '');
+      var subject = 'Message from the website' + (name ? ' — ' + name : '');
+      window.location.href = 'mailto:' + SITE_EMAIL + '?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(body);
+    });
+  });
+}
+
+// Home page "Make a donation" box: Wix's payment widget. Keep its look, make the choices work,
+// and send the donor to PayPal (the same account as the "Donate with PayPal" button).
+function initDonationForm() {
+  var groups = document.querySelectorAll('[role="radiogroup"]');
+  var paypal = document.querySelector('form.paypal-donate');
+  if (!groups.length || !paypal) return;
+  var button = null;
+  [].forEach.call(document.querySelectorAll('button'), function (b) {
+    if (/^Donate\b/.test(b.textContent.trim())) button = b;
+  });
+  if (!button) return;
+  var SELECTED = 'SelectableContainerInputcomponent1622204446--selected';
+
+  // Wix draws the chosen option with different component ids; swap them to move the highlight.
+  function idsOf(wrap) { return [].map.call(wrap.querySelectorAll('[id]'), function (el) { return el; }); }
+  function key(el) { return el.id.replace(/__.*$/, ''); }
+  function retag(el, from, to) {
+    if (from === to) return;
+    el.id = el.id.replace(from + '__', to + '__');
+    [].slice.call(el.classList).forEach(function (c) {
+      if (c.indexOf(from) === 0) { el.classList.remove(c); el.classList.add(to + c.slice(from.length)); }
+    });
+  }
+  function setupGroup(group) {
+    var wraps = [].filter.call(group.children, function (w) { return w.querySelector('input[type="radio"]'); });
+    // Start from the choice drawn in the page (a reload can restore a different one).
+    wraps.forEach(function (w) { var i = w.querySelector('input'); i.checked = i.defaultChecked; });
+    var on = wraps.filter(function (w) { return w.querySelector('input').checked; })[0];
+    var off = wraps.filter(function (w) { return w !== on; })[0];
+    if (!on || !off) return;
+    var onKeys = idsOf(on).map(key), offKeys = idsOf(off).map(key);
+    if (onKeys.length !== offKeys.length) return;
+    wraps.forEach(function (w) {
+      var input = w.querySelector('input');
+      input.removeAttribute('readonly');
+      input.addEventListener('change', function () {
+        if (!input.checked || w === on) return;
+        idsOf(on).forEach(function (el, i) { retag(el, onKeys[i], offKeys[i]); });
+        idsOf(w).forEach(function (el, i) { retag(el, offKeys[i], onKeys[i]); });
+        var r = on.querySelector('.wixui-selectable-container-input'); if (r) r.classList.remove(SELECTED);
+        r = w.querySelector('.wixui-selectable-container-input'); if (r) r.classList.add(SELECTED);
+        on = w;
+        updateButton();
+      });
+    });
+  }
+  [].forEach.call(groups, setupGroup);
+
+  function chosen(word) {
+    var input = document.querySelector('[role="radiogroup"] input[type="radio"][id*="__' + word + '"]:checked');
+    return input ? input.id : '';
+  }
+  function amount() {
+    var m = chosen('amount').match(/__amount-\d+-(\d+)--/);
+    return m ? m[1] : '';
+  }
+  var label = button.querySelector('.wixui-button__label') || button;
+  function updateButton() {
+    var a = amount();
+    var text = a ? 'Donate $' + Number(a).toLocaleString('en-US') + ' ' : 'Donate ';
+    label.textContent = text;
+    button.setAttribute('aria-label', text);
+  }
+
+  button.addEventListener('click', function () {
+    var a = amount();
+    var yearly = /frequency-YEAR/.test(chosen('frequency'));
+    var form = paypal.cloneNode(true);
+    form.removeAttribute('class');
+    form.hidden = true;
+    function set(name, value) {
+      var el = form.querySelector('[name="' + name + '"]');
+      if (!el) { el = document.createElement('input'); el.type = 'hidden'; el.name = name; form.appendChild(el); }
+      el.value = value;
+    }
+    var image = form.querySelector('input[type="image"]'); if (image) image.remove();
+    if (yearly && a) {   // yearly gift: a PayPal subscription renewed every year
+      set('cmd', '_xclick-subscriptions'); set('a3', a); set('p3', '1'); set('t3', 'Y'); set('src', '1');
+    } else if (a) {
+      set('amount', a);
+    }
+    document.body.appendChild(form);
+    form.submit();
+    form.remove();
+  });
+}
+
+// "Book Now" buttons on the event pages went to Wix's booking system: send visitors to the Contact page.
+function initBookButtons() {
+  [].forEach.call(document.querySelectorAll('button[data-hook^="book-button"]'), function (b) {
+    b.addEventListener('click', function () { window.location.href = SITE_ROOT + 'contact-8/'; });
+  });
+}
+
+// Podcast page: the video player was Wix's. Open each video on YouTube instead.
+function initVideoButtons() {
+  function videoId(el) {
+    for (var n = el; n && n !== document.body; n = n.parentElement) {
+      var ids = {}, list = [];
+      (n.innerHTML.match(/i\.ytimg\.com\/vi\/([\w-]+)/g) || []).forEach(function (m) {
+        var id = m.split('/').pop(); if (!ids[id]) { ids[id] = 1; list.push(id); }
+      });
+      if (list.length === 1) return list[0];
+      if (list.length > 1) return null;
+    }
+    return null;
+  }
+  if (!document.querySelector('[data-hook="video-list-thumb-wrapper"]')) return;
+  // Each video's play button and title button sit in the smallest block that holds just its thumbnail.
+  [].forEach.call(document.querySelectorAll('main button'), function (b) {
+    var id = videoId(b);
+    if (!id) return;
+    b.addEventListener('click', function (e) {
+      e.preventDefault();
+      window.open('https://www.youtube.com/watch?v=' + id, '_blank', 'noopener');
+    });
+  });
+}
+
+// Event pages: the Facebook share icon was a Wix button.
+function initShareButtons() {
+  var canonical = document.querySelector('link[rel="canonical"]');
+  var url = canonical ? canonical.href : location.href;
+  [].forEach.call(document.querySelectorAll('button[data-hook="social-share-icon-facebook"]'), function (b) {
+    b.addEventListener('click', function () {
+      window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url), '_blank', 'noopener');
+    });
+  });
+}
 
 // Header dropdown menus: Wix fills the "moreContainer" from each item's hidden sub-list on hover.
 function initDropdowns() {

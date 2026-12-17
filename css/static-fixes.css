@@ -11,6 +11,16 @@ html:not(.js) [id^="comp-"] {
   display: block;
 }
 
+/* Event pages: Wix's "Show More" button folds long descriptions; the static copy shows them in full. */
+[data-hook="about-section-button"] {
+  display: none;
+}
+
+/* Home page donation box: the captured Wix styles hid the button's text, leaving a blank bar. */
+#comp-mb9wpv9d_r_comp-llkmup4a .wixui-button__label {
+  display: inline !important;
+}
+
 .paypal-donate {
   margin: 0;
 }

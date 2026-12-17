@@ -14,4 +14,5 @@ for p in home book-online donation-thank-you-page blog event-list about-us copy-
 done
 cd $ROOT/tools && perl convert.pl $WORK/dump $WORK/out
 rm -rf $ROOT/assets $ROOT/css $ROOT/js && cp -R $WORK/out/. $ROOT/
+perl $ROOT/tools/post-fix.pl $ROOT
 echo "done"
