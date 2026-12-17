@@ -1,0 +1,16 @@
+/* Fixes for running the Wix-exported pages without Wix's JavaScript. */
+
+/* Wix keeps entrance animations paused until its script starts them.
+   js/site.js adds the "js" class and plays them on scroll; without JS, show everything. */
+html:not(.js) [id^="comp-"] {
+  animation: none !important;
+}
+
+/* Submenu items built by js/site.js */
+.wixui-dropdown-menu__submenu > li {
+  display: block;
+}
+
+.paypal-donate {
+  margin: 0;
+}

@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "reading-website",
+      "runtimeExecutable": "/usr/bin/ruby",
+      "runtimeArgs": ["-run", "-e", "httpd", "/Users/paulfortunato/Desktop/reading-website", "-p", "8765", "--bind-address", "127.0.0.1"],
+      "port": 8765
+    }
+  ]
+}
