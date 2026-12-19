@@ -25,6 +25,11 @@ html:not(.js) [id^="comp-"] {
   margin: 0;
 }
 
+/* Book Online list: "Loading days..." waited for Wix's booking calendar, which is gone. */
+[data-hook="details-root"][data-type="offered-days"] {
+  display: none;
+}
+
 /* Readable text: body copy at least 16px (Wix set some paragraphs and the footer to 14–15px). */
 .wixui-rich-text [style*="font-size:14px"],
 .wixui-rich-text [style*="font-size:15px"],
@@ -124,9 +129,14 @@ html:not(.js) [id^="comp-"] {
     margin: 0 !important;
     max-width: 100% !important;
   }
-  [data-mesh-id$="-gridContainer"] > section:first-child,
   .wixui-column-strip__column [data-mesh-id$="-gridContainer"] > :first-child {
     margin-top: 32px !important;
+  }
+
+  /* Home donation card: its text starts with four blank lines that make room, on desktop,
+     for the "Doing-Business-As" note laid over the card. On phones that note sits below it. */
+  #comp-mb9wpv9d_r_comp-llkmqxmn p {
+    margin-top: -4lh !important;
   }
   .wixui-column-strip [data-testid="columns"] {
     flex-direction: column !important;

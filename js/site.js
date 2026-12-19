@@ -10,6 +10,8 @@ var SITE_EMAIL = 'admin@readingbooksinitiative.com';
 document.addEventListener('DOMContentLoaded', function () {
   initDropdowns();
   initEntranceAnimations();
+  initReveal();
+  initEmailButtons();
   initSkipLink();
   initContactForm();
   initDonationForm();
@@ -223,6 +225,8 @@ function initEntranceAnimations() {
     return cs.animationName && cs.animationName !== 'none' && cs.animationPlayState === 'paused';
   });
   function done(el) { el.setAttribute('data-motion-enter', 'done'); el.style.animationPlayState = ''; }
+  // css/modern.css swaps Wix's dated glide (snap visible, slow 150px slide) for a short fade-and-slide.
+  els.forEach(function (el) { el.classList.add('rbi-enter'); });
   if (!('IntersectionObserver' in window)) { els.forEach(done); return; }
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
@@ -233,4 +237,60 @@ function initEntranceAnimations() {
     });
   }, { threshold: 0.1 });
   els.forEach(function (el) { io.observe(el); });
+}
+
+// Cards fade and rise into view as they scroll in, a row at a time.
+// Only elements marked here are hidden first, so without JS (or this function) everything shows.
+function initReveal() {
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var selector = '.act-card, .podcast-link, .contact-card, ' +
+    '#comp-mb8jjs4m [data-hook="video-list-thumb-wrapper"]';
+  var els = [].slice.call(document.querySelectorAll(selector));
+  if (!els.length) return;
+  var io = new IntersectionObserver(function (entries) {
+    var shown = 0;
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      e.target.style.transitionDelay = Math.min(shown++, 4) * 90 + 'ms';
+      e.target.classList.add('is-revealed');
+      e.target.addEventListener('transitionend', function () {
+        e.target.style.transitionDelay = '';
+        e.target.classList.remove('reveal', 'is-revealed');
+      }, { once: true });
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(function (el) {
+    // Already on screen at load: show it right away rather than flashing it out and back in.
+    var r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight && r.bottom > 0) return;
+    el.classList.add('reveal');
+    io.observe(el);
+  });
+}
+
+// Email buttons are mailto: links, which do nothing visible on devices with no mail app set up.
+// Keep the link, and also copy the address and show it in a note next to the button.
+function initEmailButtons() {
+  [].forEach.call(document.querySelectorAll('a.act-button[href^="mailto:"], a.contact-card__email[href^="mailto:"]'), function (a) {
+    var address = decodeURIComponent(a.getAttribute('href').slice(7).split('?')[0]);
+    var note = document.createElement('p');
+    note.className = 'email-note';
+    note.setAttribute('role', 'status');
+    note.hidden = true;
+    a.insertAdjacentElement('afterend', note);
+    a.addEventListener('click', function () {
+      function show(copied) {
+        note.textContent = (copied ? 'Copied ' : 'Email ') + address +
+          (copied ? '. Paste it into your email if no email app opened.' : ' to join.');
+        note.hidden = false;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(address).then(function () { show(true); }, function () { show(false); });
+      } else {
+        show(false);
+      }
+    });
+  });
 }

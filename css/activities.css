@@ -1,0 +1,419 @@
+/* ===========================================================================
+   Activities & Events page (copy-of-activities/), the home page's "next
+   reading" box, and the Reading List page: hand-written sections.
+
+   Set like a page of an annotated book: entries run down a single text
+   column, and each event's practical details (When, Where, Cost) sit
+   beside it in the right-hand margin as red reader's notes. On phones the
+   notes drop under the title, marked by a red rule.
+   Uses the palette from css/modern.css (--rbi-*), with fallbacks.
+   =========================================================================== */
+
+.act {
+  --act-paper: var(--rbi-paper, #ffffff);
+  --act-ink: var(--rbi-ink, #222222);
+  --act-black: var(--rbi-black, #000000);
+  --act-muted: var(--rbi-muted, #5c5c5c);
+  --act-red: var(--rbi-red, #a3271b);
+  --act-line: var(--rbi-line, #d9d7d2);
+  --act-serif: var(--rbi-serif, "Libre Caslon Text", Georgia, "Times New Roman", serif);
+  --act-margin: 15rem;   /* width of the margin-note column */
+  --act-gutter: 2.75rem; /* space between text and margin */
+
+  /* older names, used by css/reading-list.css */
+  --act-amber: var(--act-red);
+  --act-forest: var(--act-black);
+
+  background: var(--act-paper);
+  color: var(--act-ink);
+  font-family: var(--act-serif);
+  font-size: 18px;
+  line-height: 1.6;
+  padding: 72px 24px;
+  position: relative;
+}
+.act + .act {
+  padding-top: 8px;
+}
+.act *,
+.act *::before,
+.act *::after {
+  box-sizing: border-box;
+}
+.act__inner {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+/* Section heading row */
+.act__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--act-black);
+  padding-bottom: 12px;
+  margin-bottom: 40px;
+}
+.act h2 {
+  font-family: var(--act-serif);
+  font-weight: 400;
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--act-black);
+  margin: 0;
+}
+.act__count {
+  color: var(--act-muted);
+  font-style: italic;
+  font-size: 1rem;
+  margin: 0;
+}
+.act h3 {
+  font-family: var(--act-serif);
+  font-weight: 400;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  color: var(--act-black);
+  margin: 0 0 14px;
+  text-wrap: balance;
+}
+.act p {
+  margin: 0 0 12px;
+}
+.act a {
+  color: var(--act-red);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+.act a:hover {
+  color: var(--act-black);
+}
+
+/* Entries are text on the page, not boxes */
+.act-card {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Kind of event ("Play reading", "Next event") */
+.act-tag {
+  display: block;
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--act-muted);
+  margin-bottom: 4px;
+}
+.act-sub {
+  color: var(--act-muted);
+  font-style: italic;
+  margin-top: -8px !important;
+}
+.act-note {
+  color: var(--act-ink);
+}
+
+/* --- Date: set like a calendar leaf in the left column -------------------- */
+.act-date {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: none;
+  margin: 0;
+  color: var(--act-black);
+  line-height: 1.1;
+}
+.act-date__month,
+.act-date__year {
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--act-muted);
+}
+.act-date__day {
+  font-size: 3.5rem;
+  line-height: 1;
+  margin: 2px 0 4px;
+  font-variant-numeric: lining-nums;
+}
+
+/* --- Margin notes: When / Where / Cost ------------------------------------ */
+.act-facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.act-facts li {
+  margin: 0 0 12px;
+}
+.act-facts b {
+  display: block;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--act-red);
+}
+.act-facts span {
+  display: block;
+  color: var(--act-ink);
+}
+
+/* An entry's text: main column on the left, notes in the margin on the right.
+   The empty last row (1fr) takes up any extra height when the notes run
+   longer than the text, so the text never spreads apart. */
+.act-featured > div,
+.act-event__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--act-margin);
+  grid-template-rows: repeat(6, auto) 1fr;
+  column-gap: var(--act-gutter);
+  align-items: start;
+  min-width: 0;
+}
+.act-featured > div > *,
+.act-event__body > * {
+  grid-column: 1;
+}
+.act-featured > div > .act-facts,
+.act-event__body > .act-facts {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  padding-top: 6px;
+}
+
+/* --- Upcoming: the featured entry ----------------------------------------- */
+.act-featured {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 0 1.5rem;
+  align-items: start;
+}
+.act-featured h3 {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  line-height: 1.15;
+}
+.act-featured .act-tag {
+  color: var(--act-red);
+}
+
+.act-button {
+  display: inline-block;
+  justify-self: start;
+  margin-top: 10px;
+  padding: 11px 22px 12px;
+  border-radius: 2px;
+  background: var(--act-red);
+  color: #ffffff !important;
+  font-size: 1.05rem;
+  line-height: 1.2;
+  text-decoration: none !important;
+  transition: background-color 0.2s ease;
+}
+.act-button:hover {
+  background: var(--act-black);
+}
+
+/* --- Past events: one entry per row, divided by a rule --------------------- */
+.act-past {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.act-past > li {
+  border-top: 1px solid var(--act-line);
+  padding: 32px 0;
+}
+.act-past > li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.act-event {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 0 1.5rem;
+  align-items: start;
+}
+/* Small photo, with its date as a caption underneath */
+.act-event__photo {
+  margin: 0;
+}
+.act-event__photo img {
+  display: block;
+  width: 7rem;
+  height: 7rem;
+  object-fit: cover;
+  filter: grayscale(0.35);
+}
+.act-event__photo .act-date {
+  display: block;
+  margin-top: 8px;
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--act-muted);
+}
+.act-event__photo .act-date span {
+  font-size: inherit;
+  font-style: inherit;
+  color: inherit;
+  margin: 0;
+  line-height: 1.3;
+}
+.act-event h3 {
+  font-size: 1.375rem;
+}
+
+/* --- Services: three plates with captions ---------------------------------- */
+.act-services {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px 32px;
+}
+.act-service {
+  height: 100%;
+}
+.act-service img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 310 / 220;
+  object-fit: cover;
+}
+.act-service__body {
+  padding: 16px 0 0;
+}
+.act-service h3 {
+  font-size: 1.375rem;
+  margin-bottom: 8px;
+}
+.act-service p {
+  font-size: 1rem;
+  margin: 0;
+}
+.act-service__list {
+  margin: 10px 0 0;
+  padding: 0 0 0 1.1em;
+  font-size: 1rem;
+}
+.act-service__list li {
+  margin-bottom: 6px;
+}
+.act-service__list li::marker {
+  color: var(--act-red);
+}
+
+/* --- Home page "Join Our Next Reading" box (index.html) -------------------- */
+.act--home {
+  padding-top: 64px;
+  padding-bottom: 32px;
+}
+.act-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin: 8px 0 0;
+}
+.act-actions .act-button {
+  margin-top: 0;
+}
+.act-link {
+  color: var(--act-red) !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.act-link:hover {
+  color: var(--act-black) !important;
+}
+/* Wix places home page sections on a fixed grid, which would push the box to the
+   bottom. Stack that container's sections in page order instead. */
+:has(> .act--home) {
+  display: flex !important;
+  flex-direction: column;
+}
+
+/* --- Narrower screens: notes move under the title ------------------------- */
+@media (max-width: 900px) {
+  .act {
+    --act-margin: 12rem;
+    --act-gutter: 2rem;
+  }
+  .act-services {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+  }
+}
+@media (max-width: 700px) {
+  .act {
+    padding: 48px 18px;
+  }
+  .act__head {
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 28px;
+  }
+  .act-featured,
+  .act-event {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .act-featured > div,
+  .act-event__body {
+    display: flex;
+    flex-direction: column;
+  }
+  /* Notes sit right after the title, marked by a red rule */
+  .act-featured > div > *,
+  .act-event__body > * {
+    order: 3;
+  }
+  .act-featured > div > .act-tag,
+  .act-event__body > .act-tag {
+    order: 0;
+  }
+  .act-featured > div > h3,
+  .act-event__body > h3 {
+    order: 1;
+  }
+  .act-event__body > .act-sub {
+    order: 1;
+    margin-top: -8px !important;
+  }
+  .act-featured > div > .act-facts,
+  .act-event__body > .act-facts {
+    order: 2;
+    padding: 2px 0 2px 14px;
+    margin: 0 0 16px;
+    border-left: 2px solid var(--act-red);
+    font-size: 0.95rem;
+  }
+  .act-facts li:last-child {
+    margin-bottom: 0;
+  }
+  /* Date in one line: "Jan 7 2027" */
+  .act-featured .act-date {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .act-featured .act-date__day {
+    font-size: 2.25rem;
+    margin: 0;
+    order: -1;
+  }
+  .act-event__photo {
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+  }
+  .act-event__photo img {
+    width: 5.5rem;
+    height: 5.5rem;
+  }
+}
