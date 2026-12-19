@@ -131,7 +131,7 @@ when talking to them:
 | **Save locally** (or "save a version", "keep this") | Keep a saved checkpoint of the change on this computer only. The public website does not change. | Commit the files for that change with a plain-English message. Do not push. |
 | **Publish website** (or "publish", "put it online", "update the site", "save to GitHub") | Send the saved change to GitHub, which updates the public website a few minutes later. | Commit if not already done, push to `main`, then check the live page. |
 
-- The live site, www.readingbooksinitiative.com, is served by GitHub Pages from the `main`
+- The live site, booksinitiative.com (the domain in `CNAME`), is served by GitHub Pages from the `main`
   branch of the GitHub repository in `origin`. Editing a file here changes only this computer;
   the public site changes only when the change is published (pushed to `main`).
 - Do not save locally or publish the website unless the owner asks in this conversation. When a change
@@ -147,6 +147,28 @@ when talking to them:
 - When reporting back, say "saved on this computer" or "website published; it will update
   online in a few minutes", not "committed" or "pushed".
 - Never edit or delete `CNAME` or `.nojekyll`; the live site needs them.
+
+### When you can't publish it yourself
+
+Some AI workspaces can save on this computer but are not allowed to upload to GitHub (the
+upload fails with a "blocked" or 403 error), and AI agents are not allowed to type into the
+owner's Terminal. If publishing fails for a reason like this, do not retry other ways or
+explain the technical cause at length. Instead:
+
+1. Finish everything you can first: save the change on this computer and make sure it is ready
+   on `main`, so only the upload is left.
+2. Open your reply with one clear line saying the website is **not online yet** and the owner
+   needs to do one short step.
+3. Give simple numbered steps, one action each, with the exact text to paste in its own
+   copyable block. For example:
+   1. Open the **Terminal** app (press Command + Space, type "Terminal", press Return).
+   2. Paste this line and press Return:
+      `cd ~/Sites/reading-website && git push origin main`
+   3. If it asks you to sign in to GitHub, use your normal GitHub account.
+   4. Tell me when it's finished and I'll check the live site.
+4. Keep the reason to one short sentence (for example: "My workspace isn't allowed to upload
+   to GitHub, so this one step has to come from your computer.").
+5. When the owner says it's done, open the live page and confirm the change is there.
 
 ## Scope
 
