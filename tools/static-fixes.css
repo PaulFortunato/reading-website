@@ -25,6 +25,15 @@ html:not(.js) [id^="comp-"] {
   margin: 0;
 }
 
+/* Home page donation box: frequency and amount buttons */
+.donate-choice {
+  cursor: pointer;
+}
+.donate-choice:has(input:focus-visible) {
+  outline: 3px solid #1f5fa8;
+  outline-offset: 2px;
+}
+
 /* Home page donation box: the amount field js/site.js adds for "Other" */
 .donate-other {
   margin-top: 16px;

@@ -74,6 +74,16 @@ function initDonationForm() {
   }
   function setupGroup(group) {
     var wraps = [].filter.call(group.children, function (w) { return w.querySelector('input[type="radio"]'); });
+    // Wix draws each button on top of its (zero-size) radio input, so pass clicks on the button to it.
+    wraps.forEach(function (w) {
+      w.classList.add('donate-choice');
+      w.addEventListener('click', function (e) {
+        if (e.target.closest('input, label')) return;
+        var input = w.querySelector('input');
+        input.focus({ preventScroll: true });
+        input.click();
+      });
+    });
     // Start from the choice drawn in the page (a reload can restore a different one).
     wraps.forEach(function (w) { var i = w.querySelector('input'); i.checked = i.defaultChecked; });
     var on = wraps.filter(function (w) { return w.querySelector('input').checked; })[0];
