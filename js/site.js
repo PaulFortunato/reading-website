@@ -102,19 +102,59 @@ function initDonationForm() {
     return input ? input.id : '';
   }
   function amount() {
+    if (isOther()) {
+      var typed = otherInput.value.replace(/[$,\s]/g, '');
+      return /^\d+(\.\d{1,2})?$/.test(typed) && Number(typed) >= 1 ? Number(typed).toFixed(2).replace('.00', '') : '';
+    }
     var m = chosen('amount').match(/__amount-\d+-(\d+)--/);
     return m ? m[1] : '';
   }
+  function isOther() { return /customAmount/.test(chosen('amount')); }
+
+  // "Other": a box to type the amount, shown only while that choice is selected.
+  var other = document.createElement('div');
+  other.className = 'donate-other';
+  other.hidden = true;
+  other.innerHTML = '<label for="donate-other-amount">Your amount in US dollars</label>' +
+    '<input id="donate-other-amount" type="text" inputmode="decimal" autocomplete="off" maxlength="10" aria-describedby="donate-other-error">' +
+    '<p id="donate-other-error" class="donate-other__error" role="alert"></p>';
+  var otherInput = other.querySelector('input');
+  var otherError = other.querySelector('p');
+  var amountGroup = [].filter.call(groups, function (g) { return g.querySelector('input[id*="__amount"]'); })[0];
+  if (!amountGroup) return;
+  amountGroup.insertAdjacentElement('afterend', other);
+  function showError(text) {
+    otherError.textContent = text;
+    otherInput.setAttribute('aria-invalid', text ? 'true' : 'false');
+  }
+  otherInput.addEventListener('input', function () { showError(''); updateButton(); });
+
+  // Comment box: keep its "0/100" counter up to date.
+  var comment = button.closest('section, main').querySelector('textarea');
+  var counter = comment && [].filter.call(comment.closest('[role="group"], section, main').querySelectorAll('p'), function (p) {
+    return /^\d+\/100$/.test(p.textContent.trim());
+  })[0];
+  function updateCounter() { if (counter) counter.textContent = comment.value.length + '/100'; }
+  if (comment) { comment.addEventListener('input', updateCounter); updateCounter(); }
+
   var label = button.querySelector('.wixui-button__label') || button;
   function updateButton() {
     var a = amount();
-    var text = a ? 'Donate $' + Number(a).toLocaleString('en-US') + ' ' : 'Donate ';
+    other.hidden = !isOther();
+    var text = a ? 'Donate $' + Number(a).toLocaleString('en-US', { minimumFractionDigits: a.indexOf('.') > 0 ? 2 : 0 }) + ' ' : 'Donate ';
     label.textContent = text;
     button.setAttribute('aria-label', text);
   }
 
+  updateButton();
+
   button.addEventListener('click', function () {
     var a = amount();
+    if (!a) {
+      showError('Please enter an amount of $1 or more, for example 75.');
+      otherInput.focus();
+      return;
+    }
     var yearly = /frequency-YEAR/.test(chosen('frequency'));
     var form = paypal.cloneNode(true);
     form.removeAttribute('class');
@@ -125,11 +165,14 @@ function initDonationForm() {
       el.value = value;
     }
     var image = form.querySelector('input[type="image"]'); if (image) image.remove();
-    if (yearly && a) {   // yearly gift: a PayPal subscription renewed every year
+    if (yearly) {   // yearly gift: a PayPal subscription renewed every year
       set('cmd', '_xclick-subscriptions'); set('a3', a); set('p3', '1'); set('t3', 'Y'); set('src', '1');
-    } else if (a) {
+    } else {
       set('amount', a);
     }
+    // PayPal shows the item name to the donor and in the payment details (127 characters at most).
+    var note = comment ? comment.value.replace(/\s+/g, ' ').trim().slice(0, 100) : '';
+    if (note) { set('item_name', 'Donation (comment: ' + note + ')'); set('charset', 'utf-8'); }
     document.body.appendChild(form);
     form.submit();
     form.remove();

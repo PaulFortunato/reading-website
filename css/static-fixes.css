@@ -25,6 +25,37 @@ html:not(.js) [id^="comp-"] {
   margin: 0;
 }
 
+/* Home page donation box: the amount field js/site.js adds for "Other" */
+.donate-other {
+  margin-top: 16px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.donate-other[hidden] {
+  display: none;
+}
+.donate-other label {
+  display: block;
+  margin-bottom: 6px;
+}
+.donate-other input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #555;
+  border-radius: 0;
+  background: #fff;
+  color: #222;
+  font: inherit;
+}
+.donate-other__error {
+  margin: 6px 0 0;
+  color: #9b1c1c;
+}
+.donate-other__error:empty {
+  display: none;
+}
+
 /* Book Online list: "Loading days..." waited for Wix's booking calendar, which is gone. */
 [data-hook="details-root"][data-type="offered-days"] {
   display: none;
