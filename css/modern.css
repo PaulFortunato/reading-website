@@ -1,61 +1,112 @@
 /* ===========================================================================
-   Modern look — an experimental restyle of the Wix-exported pages.
+   Site look — a restyle of the Wix-exported pages.
    Loaded after css/static-fixes.css on every page. Remove the
    <link … css/modern.css> line (or this file) to get the original look back.
 
-   Direction: a warm literary magazine. Paper-cream pages, deep green-black
-   ink, a richer amber accent, deep forest hero banners, rounded photos and
-   cards, pill buttons, a translucent sticky header, and roomier text.
-   Fonts are the site's own: Fraunces (headings) and DM Sans (text).
+   Direction: an annotated book. The page banners are the cloth binding
+   (oxblood); everything inside is a white book page set in black Caslon,
+   with red "rubric" ink kept for the reader's notes: event details in the
+   margin, links and buttons. One typeface throughout: Libre Caslon Text
+   (assets/libre-caslon-text*.ttf, SIL Open Font License).
    =========================================================================== */
+
+@font-face {
+  font-family: "Libre Caslon Text";
+  src: url("../assets/libre-caslon-text.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Libre Caslon Text";
+  src: url("../assets/libre-caslon-text-italic.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
 
 /* --- Palette ----------------------------------------------------------------
    Wix draws everything from numbered theme colors (r,g,b triples).
    Remapping them here recolors the whole site consistently.            */
 :root {
-  /* paper backgrounds (was white) */
-  --color_11: 250, 246, 238 !important;
-  /* ink: headings and body text (was 61,66,56) */
-  --color_15: 30, 38, 32 !important;
-  --color_37: 30, 38, 32 !important;
-  --color_45: 30, 38, 32 !important;
-  --color_46: 30, 38, 32 !important;
-  /* muted text (was 110,113,106) */
-  --color_14: 79, 90, 80 !important;
-  --color_40: 79, 90, 80 !important;
-  --color_47: 79, 90, 80 !important;
-  /* hairlines and borders (was cool grey) */
-  --color_12: 228, 220, 205 !important;
-  --color_38: 228, 220, 205 !important;
-  --color_42: 228, 220, 205 !important;
-  --color_13: 176, 166, 148 !important;
-  --color_39: 176, 166, 148 !important;
-  /* amber accent: buttons, links, current page (was 181,124,65) */
-  --color_18: 156, 91, 36 !important;
-  --color_41: 156, 91, 36 !important;
-  --color_48: 156, 91, 36 !important;
-  --color_49: 156, 91, 36 !important;
-  --color_52: 156, 91, 36 !important;
-  --color_53: 156, 91, 36 !important;
-  --color_58: 156, 91, 36 !important;
-  --color_59: 156, 91, 36 !important;
-  --color_60: 156, 91, 36 !important;
-  --color_61: 156, 91, 36 !important;
-  /* sage panel (donation band) becomes deep forest (was 116,127,117) */
-  --color_43: 44, 58, 48 !important;
+  /* page (was white; stays white) */
+  --color_11: 255, 255, 255 !important;
+  /* ink: headings and body text */
+  --color_15: 34, 34, 34 !important;
+  --color_37: 34, 34, 34 !important;
+  --color_45: 34, 34, 34 !important;
+  --color_46: 34, 34, 34 !important;
+  /* secondary text: graphite */
+  --color_14: 92, 92, 92 !important;
+  --color_40: 92, 92, 92 !important;
+  --color_47: 92, 92, 92 !important;
+  /* rules and borders */
+  --color_12: 217, 215, 210 !important;
+  --color_38: 217, 215, 210 !important;
+  --color_42: 217, 215, 210 !important;
+  --color_13: 160, 158, 152 !important;
+  --color_39: 160, 158, 152 !important;
+  /* rubric red: buttons, links, current page */
+  --color_18: 163, 39, 27 !important;
+  --color_41: 163, 39, 27 !important;
+  --color_48: 163, 39, 27 !important;
+  --color_49: 163, 39, 27 !important;
+  --color_52: 163, 39, 27 !important;
+  --color_53: 163, 39, 27 !important;
+  --color_58: 163, 39, 27 !important;
+  --color_59: 163, 39, 27 !important;
+  --color_60: 163, 39, 27 !important;
+  --color_61: 163, 39, 27 !important;
+  /* the tan heading color ("Listen to our podcast") becomes black ink */
+  --color_44: 0, 0, 0 !important;
+  /* the sage panel (donation band) becomes the oxblood binding */
+  --color_43: 90, 25, 20 !important;
 
-  --rbi-paper: #faf6ee;
-  --rbi-paper-deep: #f3ece0;
-  --rbi-ink: #1e2620;
-  --rbi-muted: #4f5a50;
-  --rbi-amber: #9c5b24;
-  --rbi-amber-light: #d39a5c;
-  --rbi-forest: #1f2b24;
-  --rbi-forest-2: #34463a;
-  --rbi-line: rgba(30, 38, 32, 0.1);
-  --rbi-shadow: 0 1px 2px rgba(30, 38, 32, 0.06), 0 12px 32px -12px rgba(30, 38, 32, 0.22);
+  /* Wix's type styles, all in Caslon */
+  --font_0: normal normal normal 64px/1.1em "Libre Caslon Text", Georgia, serif !important;
+  --font_1: normal normal normal 17px/1.6em "Libre Caslon Text", Georgia, serif !important;
+  --font_2: normal normal normal 40px/1.2em "Libre Caslon Text", Georgia, serif !important;
+  --font_3: normal normal normal 36px/1.2em "Libre Caslon Text", Georgia, serif !important;
+  --font_4: normal normal normal 32px/1.2em "Libre Caslon Text", Georgia, serif !important;
+  --font_5: normal normal normal 26px/1.3em "Libre Caslon Text", Georgia, serif !important;
+  --font_6: normal normal normal 23px/1.3em "Libre Caslon Text", Georgia, serif !important;
+  --font_7: normal normal normal 18px/1.6em "Libre Caslon Text", Georgia, serif !important;
+  --font_8: normal normal normal 17px/1.6em "Libre Caslon Text", Georgia, serif !important;
+  --font_9: normal normal normal 16px/1.55em "Libre Caslon Text", Georgia, serif !important;
+  --font_10: normal normal normal 15px/1.5em "Libre Caslon Text", Georgia, serif !important;
+
+  --rbi-serif: "Libre Caslon Text", Georgia, "Times New Roman", serif;
+  --rbi-paper: #ffffff;
+  --rbi-leaf: #f6f5f2;       /* a faintly shaded page, for set-apart blocks */
+  --rbi-ink: #222222;
+  --rbi-black: #000000;
+  --rbi-muted: #5c5c5c;      /* graphite: secondary text */
+  --rbi-red: #a3271b;        /* rubric red: notes, links, buttons */
+  --rbi-binding: #5a1914;    /* oxblood cloth: banners, footer */
+  --rbi-binding-2: #431210;
+  --rbi-line: #d9d7d2;
+  /* older names, still used by other stylesheets */
+  --rbi-amber: var(--rbi-red);
+  --rbi-amber-light: #f0b9ae;
+  --rbi-forest: var(--rbi-binding);
+  --rbi-forest-2: var(--rbi-binding-2);
+  --rbi-paper-deep: var(--rbi-leaf);
+  --rbi-shadow: none;
 
   scroll-behavior: smooth;
+}
+.max-width-container {
+  --font_0: normal normal normal 64px/1.1em "Libre Caslon Text", Georgia, serif !important;
+  --font_1: normal normal normal 17px/1.6em "Libre Caslon Text", Georgia, serif !important;
+  --font_2: normal normal normal 40px/1.2em "Libre Caslon Text", Georgia, serif !important;
+  --font_3: normal normal normal 36px/1.2em "Libre Caslon Text", Georgia, serif !important;
+  --font_4: normal normal normal 32px/1.2em "Libre Caslon Text", Georgia, serif !important;
+  --font_5: normal normal normal 26px/1.3em "Libre Caslon Text", Georgia, serif !important;
+  --font_6: normal normal normal 23px/1.3em "Libre Caslon Text", Georgia, serif !important;
+  --font_7: normal normal normal 18px/1.6em "Libre Caslon Text", Georgia, serif !important;
+  --font_8: normal normal normal 17px/1.6em "Libre Caslon Text", Georgia, serif !important;
+  --font_9: normal normal normal 16px/1.55em "Libre Caslon Text", Georgia, serif !important;
+  --font_10: normal normal normal 15px/1.5em "Libre Caslon Text", Georgia, serif !important;
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
@@ -68,71 +119,82 @@ body,
   background-color: var(--rbi-paper) !important;
 }
 
+/* One typeface everywhere. Wix also writes font names straight into its text,
+   so override those too (icon fonts excepted). */
+body,
+body :where(p, span, a, li, h1, h2, h3, h4, h5, h6, button, input, textarea, select, label, div):not([class*="icon"]):not([class*="Icon"]) {
+  font-family: var(--rbi-serif) !important;
+}
+/* The italic's standard ligatures include an old-style "st" joined with a
+   loop, which reads oddly on screen ("Coſt"); turn them off. */
+body,
+body * {
+  font-kerning: normal;
+  font-variant-ligatures: no-common-ligatures;
+}
+
 ::selection {
-  background: rgba(211, 154, 92, 0.35);
-  color: var(--rbi-ink);
+  background: rgba(163, 39, 27, 0.18);
+  color: var(--rbi-black);
 }
 
 :focus-visible {
-  outline: 2px solid var(--rbi-amber) !important;
+  outline: 2px solid var(--rbi-red) !important;
   outline-offset: 3px;
-  border-radius: 4px;
 }
 
-/* --- Header -------------------------------------------------------------- */
+/* --- Header ---------------------------------------------------------------- */
 #SITE_HEADER .EaoiSu {
-  background-color: rgba(250, 246, 238, 0.86) !important;
-  -webkit-backdrop-filter: saturate(140%) blur(14px);
-  backdrop-filter: saturate(140%) blur(14px);
+  background-color: rgba(255, 255, 255, 0.94) !important;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
 }
-/* inner 980px layer: let the full-width one show through */
 #SITE_HEADER .CmHRsG {
   background-color: transparent !important;
 }
 #SITE_HEADER {
   border-bottom: 1px solid var(--rbi-line);
 }
-/* Site name */
+/* Site name, set like a book's running head */
 #SITE_HEADER .wixui-rich-text a,
 #SITE_HEADER .wixui-rich-text p,
 #SITE_HEADER .wixui-rich-text h1 {
-  font-family: fraunces, serif !important;
-  font-weight: 500 !important;
-  letter-spacing: -0.01em;
-  color: var(--rbi-ink) !important;
+  font-weight: 400 !important;
+  font-style: italic !important;
+  letter-spacing: 0;
+  color: var(--rbi-black) !important;
   text-decoration: none !important;
 }
-/* Menu */
+/* Menu: plain sentence case, like a table of contents */
 #SITE_HEADER .wixui-dropdown-menu__item p {
-  font-family: wfont_9c60e7_66e03b925280484cac6d3678b5b9d798, wf_66e03b925280484cac6d3678b, orig_dm_sans_24_pt_regular, sans-serif !important;
-  font-size: 13px !important;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 17px !important;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--rbi-muted) !important;
   transition: color 0.2s ease;
 }
 #SITE_HEADER .wixui-dropdown-menu__item:hover p,
 #SITE_HEADER .wixui-dropdown-menu__item[data-preview="hover"] p {
-  color: var(--rbi-ink) !important;
+  color: var(--rbi-black) !important;
 }
 #SITE_HEADER .wixui-dropdown-menu__item[aria-current="page"] p,
 #SITE_HEADER .wixui-dropdown-menu__item[data-state~="selected"] p,
 #SITE_HEADER .wixui-dropdown-menu__item a[aria-current="page"] p {
-  color: var(--rbi-amber) !important;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 8px;
+  color: var(--rbi-red) !important;
+  font-style: italic;
+  text-decoration: none;
 }
 /* Dropdown panel */
 .wixui-dropdown-menu__submenu,
 [id$="dropWrapper"] [id$="moreContainer"] {
   background: var(--rbi-paper) !important;
-  border-radius: 12px;
-  box-shadow: var(--rbi-shadow);
+  border: 1px solid var(--rbi-line);
+  border-radius: 0;
+  box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.25);
   overflow: hidden;
 }
 
-/* --- Hero banners ---------------------------------------------------------
+/* --- Banners: the book's cloth binding --------------------------------------
    The column strips that carried Wix's grey-green gradient: home, About Us,
    Podcasts, Activities (top banner and Services band).                    */
 #comp-kvjzf403,
@@ -140,27 +202,25 @@ body,
 #comp-mb8jhtzs,
 #comp-msf3kf3b,
 #comp-msf3kf586 {
-  --bg-gradient:
-    radial-gradient(120% 140% at 85% 10%, rgba(211, 154, 92, 0.22) 0%, rgba(211, 154, 92, 0) 45%),
-    linear-gradient(135deg, #1f2b24 0%, #2c3a30 55%, #3d5244 100%) !important;
-  --divider-bottom-color: #faf6ee !important;
+  --bg-gradient: linear-gradient(var(--rbi-binding), var(--rbi-binding)) !important;
+  --divider-bottom-color: #ffffff !important;
 }
-/* Home hero headline: Wix's 75px ran under the photo beside it. */
+/* Home banner headline: Wix's 75px ran under the photo beside it. */
 @media (min-width: 761px) {
   #comp-kvl2tw2g {
-    width: 400px !important;
+    width: 420px !important;
   }
   #comp-kvl2tw2g h1,
   #comp-kvl2tw2g h1 * {
-    font-size: 64px !important;
+    font-size: 60px !important;
     line-height: 1.08 !important;
   }
 }
-/* Big display headings: lighter, tighter, more editorial */
+/* Big headings: regular weight, the way a book sets its titles */
 .wixui-rich-text h1,
 .wixui-rich-text h2 {
   font-weight: 400;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
 }
 .wixui-rich-text h1 *,
 .wixui-rich-text h2 * {
@@ -168,21 +228,28 @@ body,
 }
 
 /* --- Text ------------------------------------------------------------------ */
+/* Caslon reads small at Wix's 14–16px body sizes: set body text at 18px. */
+main .wixui-rich-text :is([style*="font-size:14px"], [style*="font-size: 14px"],
+  [style*="font-size:15px"], [style*="font-size: 15px"],
+  [style*="font-size:16px"], [style*="font-size: 16px"]) {
+  font-size: 18px !important;
+}
 main .wixui-rich-text p,
 main .wixui-rich-text li {
-  line-height: 1.7 !important;
+  line-height: 1.65 !important;
 }
 .wixui-rich-text h3,
 .wixui-rich-text h4,
 .wixui-rich-text h5,
 .wixui-rich-text h6 {
-  letter-spacing: -0.005em;
+  font-weight: 400;
+  letter-spacing: 0;
   line-height: 1.3 !important;
 }
 main .wixui-rich-text a {
-  color: var(--rbi-amber);
+  color: var(--rbi-red);
   text-decoration: underline;
-  text-decoration-color: rgba(156, 91, 36, 0.4);
+  text-decoration-color: rgba(163, 39, 27, 0.45);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
   transition: text-decoration-color 0.2s ease, color 0.2s ease;
@@ -191,97 +258,98 @@ main .wixui-rich-text a:hover {
   text-decoration-color: currentColor;
 }
 
-/* --- Buttons --------------------------------------------------------------- */
+/* --- Buttons: red, square, set in the text face ----------------------------- */
 [class*="StylableButton"][class*="__root"] {
-  border-radius: 999px !important;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.15) inset, 0 6px 18px -8px rgba(156, 91, 36, 0.6);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease !important;
-}
-[class*="StylableButton"][class*="__root"]:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.15) inset, 0 10px 24px -8px rgba(156, 91, 36, 0.7);
+  border-radius: 2px !important;
+  box-shadow: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease !important;
 }
 [class*="StylableButton"] .wixui-button__label {
-  letter-spacing: 0.14em !important;
-  font-weight: 500;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  font-size: 18px !important;
+  font-weight: 400;
 }
-/* Widget buttons (events, booking, donation) */
 [data-hook^="book-button"],
 [data-hook="book-button-button"],
 .wixui-button {
-  border-radius: 999px !important;
+  border-radius: 2px !important;
 }
 
-/* --- Pictures and cards ---------------------------------------------------- */
-main .wixui-image img {
-  border-radius: 20px;
+/* --- Pictures: plates, square-cornered ------------------------------------- */
+/* Wix's decorative rings and grey circles behind photos: not part of a book. */
+main img[src$="61cf18dad6cc.png"],
+main img[src$="8489c44f8411.png"] {
+  visibility: hidden;
+}
+main .wixui-image img,
+main .wixui-image .BprtEa {
+  border-radius: 0 !important;
 }
 main [data-hook="video-list-thumb-wrapper"],
 main [data-hook="video-list-thumb-wrapper"] img {
-  border-radius: 14px;
+  border-radius: 0;
   overflow: hidden;
 }
 
 /* Home page donation card */
 #comp-mb9wpv9d_r_comp-ldw685ny,
 #comp-mb9wpv9d_r_comp-lmrmtf1b {
-  border-radius: 24px;
+  border-radius: 0;
 }
 #comp-mb9wpv9d_r_comp-ldw685ny {
-  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.55);
   overflow: hidden;
 }
-/* Its choice tiles and fields */
 .wixui-selectable-container-input,
 #comp-mb9wpv9d textarea,
 #comp-mb9wpv9d input[type="text"],
 #comp-mb9wpv9d input[type="number"] {
-  border-radius: 12px !important;
+  border-radius: 2px !important;
 }
 
 /* Contact form fields */
 main form input:not([type="radio"]):not([type="checkbox"]),
 main form textarea {
-  border-radius: 10px !important;
+  border-radius: 2px !important;
   background-color: #fff !important;
 }
 
-/* Event widget cards */
 [data-hook="event-list-item"] {
-  border-radius: 18px;
+  border-radius: 0;
 }
 
-/* --- Footer ---------------------------------------------------------------- */
+/* --- Footer: the back cover -------------------------------------------------- */
 #SITE_FOOTER [data-testid="colorUnderlay"] {
-  background:
-    radial-gradient(80% 120% at 10% 0%, rgba(211, 154, 92, 0.14) 0%, rgba(211, 154, 92, 0) 50%),
-    #1a231d !important;
+  background: var(--rbi-binding-2) !important;
 }
 #SITE_FOOTER .wixui-rich-text,
 #SITE_FOOTER .wixui-rich-text * {
-  color: rgba(250, 246, 238, 0.78) !important;
+  color: rgba(255, 255, 255, 0.82) !important;
 }
 #SITE_FOOTER .wixui-rich-text h1,
 #SITE_FOOTER .wixui-rich-text h2,
 #SITE_FOOTER .wixui-rich-text h1 *,
 #SITE_FOOTER .wixui-rich-text h2 * {
-  color: #faf6ee !important;
+  color: #ffffff !important;
+  font-style: italic;
 }
 #SITE_FOOTER .wixui-rich-text a:hover,
 #SITE_FOOTER .wixui-dropdown-menu__item:hover p {
-  color: var(--rbi-amber-light) !important;
+  color: #ffffff !important;
+  text-decoration: underline;
 }
 #SITE_FOOTER .wixui-dropdown-menu__item p {
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  font-size: 13px !important;
-  color: rgba(250, 246, 238, 0.78) !important;
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 17px !important;
+  color: rgba(255, 255, 255, 0.82) !important;
 }
 
-/* --- Wave dividers under the hero banners -----------------------------------
-   Wix paints them with an SVG whose fill is baked-in white. Use the same SVG
-   as a mask and fill it with the paper colour, so the wave meets the page. */
+/* --- Wave dividers under the banners ---------------------------------------
+   Hidden: the binding ends in a straight edge. (The mask rules below are kept
+   so the waves meet the page cleanly if they are ever shown again.) */
 .UfnAzj .uf5cBM {
+  display: none !important;
   background-image: none !important;
   background-color: var(--rbi-paper);
   -webkit-mask-image: var(--divider-bottom-image);
@@ -295,18 +363,13 @@ main form textarea {
 }
 
 /* --- Cards in lists (Activities "Services", etc.) --------------------------- */
-.wixui-repeater__item {
-  border-radius: 20px;
-}
+.wixui-repeater__item,
 .wixui-repeater__item > [data-hook="bgLayers"],
 .wixui-repeater__item > [data-hook="bgLayers"] * {
-  border-radius: 20px;
-}
-#comp-msf3kf586 .wixui-repeater__item {
-  box-shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.6);
+  border-radius: 0;
 }
 
-/* --- Wix app widgets: full-width white backgrounds become paper ------------- */
+/* --- Wix app widgets: full-width backgrounds become the page ---------------- */
 ._9Mk0v,                               /* podcast video player */
 .FQX0ul,                               /* event pages */
 .smWa8GO,                              /* booking service pages */
@@ -314,45 +377,63 @@ main form textarea {
 #comp-mmi967te > [data-hook="bgLayers"] > [data-testid="colorUnderlay"] {  /* Contact page section */
   background-color: var(--rbi-paper) !important;
 }
-/* Booking list cards stay white, with rounded corners */
 .srCFHfF,
 .s__7kVV4s {
-  border-radius: 20px !important;
+  border-radius: 0 !important;
   overflow: hidden;
 }
 
 /* --- Contact page panels ---------------------------------------------------- */
-#comp-mmi967tk1 [data-testid="colorUnderlay"] {
-  border-radius: 24px 24px 0 0;
+#comp-mmi967ty1 {
+  --bg-overlay-color: var(--rbi-leaf) !important;
 }
+#comp-mmi967tk1 [data-testid="colorUnderlay"],
 #comp-mmi967ty1 [data-testid="colorUnderlay"] {
-  border-radius: 0 0 24px 24px;
+  border-radius: 0;
 }
 
-/* --- Button colour: Wix hard-codes a lighter amber (181,124,65) on each button,
-   which gives white labels only 3.5:1 contrast. Use the theme amber (5.3:1). */
+/* --- Button colour: Wix hard-codes a light amber (181,124,65) on each button.
+   Use the rubric red instead (white label: 7:1 contrast). */
 #comp-kvl2xv3r [class*="StylableButton"][class*="__root"],
 #comp-mb8jweai [class*="StylableButton"][class*="__root"],
 #comp-mb9wpv9d_r_comp-llkmup4a [class*="StylableButton"][class*="__root"],
+#comp-msdfqxa4 [class*="StylableButton"][class*="__root"],
+#comp-mb8kz599 [class*="StylableButton"][class*="__root"],
 [data-hook="book-button-button"],
 [data-hook="ev-rsvp-button"],
 [data-hook^="book-button-"] {
-  background-color: var(--rbi-amber) !important;
-  border-color: rgb(156, 91, 36) !important;
+  background-color: var(--rbi-red) !important;
+  border-color: var(--rbi-red) !important;
 }
 #comp-kvl2xv3r [class*="StylableButton"][class*="__root"]:hover,
 #comp-mb8jweai [class*="StylableButton"][class*="__root"]:hover,
 #comp-mb9wpv9d_r_comp-llkmup4a [class*="StylableButton"][class*="__root"]:hover,
+#comp-msdfqxa4 [class*="StylableButton"][class*="__root"]:hover,
+#comp-mb8kz599 [class*="StylableButton"][class*="__root"]:hover,
 [data-hook="book-button-button"]:hover,
 [data-hook="ev-rsvp-button"]:hover,
 [data-hook^="book-button-"]:hover {
-  background-color: rgb(44, 58, 48) !important;  /* forest */
-  border-color: rgb(44, 58, 48) !important;
+  background-color: var(--rbi-black) !important;
+  border-color: var(--rbi-black) !important;
 }
-/* Text-style links ("See All") that used the light amber */
+/* Buttons sitting on the oxblood banners: white, with red labels */
+#comp-kvl2xv3r [class*="StylableButton"][class*="__root"],
+#comp-mb8jweai [class*="StylableButton"][class*="__root"] {
+  background-color: #ffffff !important;
+  border-color: #ffffff !important;
+}
+#comp-kvl2xv3r .wixui-button__label,
+#comp-mb8jweai .wixui-button__label {
+  color: var(--rbi-red) !important;
+}
+#comp-kvl2xv3r [class*="StylableButton"][class*="__root"]:hover .wixui-button__label,
+#comp-mb8jweai [class*="StylableButton"][class*="__root"]:hover .wixui-button__label {
+  color: #ffffff !important;
+}
+/* Text-style links ("See All") */
 [data-hook="text-button"],
 [data-hook="text-button"] * {
-  color: rgb(156, 91, 36) !important;
+  color: var(--rbi-red) !important;
 }
 
 /* --- Podcasts page: links to the shows as icon cards ------------------------ */
@@ -379,16 +460,14 @@ main form textarea {
   height: 100%;
   padding: 18px 20px;
   border: 1px solid var(--rbi-line);
-  border-radius: 18px;
-  background: #fffdf8;
-  box-shadow: var(--rbi-shadow);
-  color: var(--rbi-ink) !important;
+  border-radius: 0;
+  background: var(--rbi-paper);
+    color: var(--rbi-ink) !important;
   text-decoration: none !important;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 .podcast-link:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 1px 2px rgba(30, 38, 32, 0.08), 0 18px 36px -14px rgba(30, 38, 32, 0.32);
+  border-color: var(--rbi-red);
 }
 .podcast-link__icon {
   flex: none;
@@ -399,14 +478,12 @@ main form textarea {
   min-width: 0;
 }
 .podcast-link__service {
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--rbi-muted);
+  font-size: 15px;
+  font-style: italic;
+  color: var(--rbi-red);
 }
 .podcast-link__title {
-  font-family: fraunces, Georgia, serif;
+  font-family: var(--rbi-serif);
   font-size: 19px;
   line-height: 1.25;
 }
@@ -433,17 +510,15 @@ main form textarea {
   max-width: 820px;
   justify-self: center;
   margin: 56px auto;
-  font-family: wfont_9c60e7_66e03b925280484cac6d3678b5b9d798, wf_66e03b925280484cac6d3678b, orig_dm_sans_24_pt_regular, sans-serif;
   padding: 32px 36px;
-  background: #fffdf8;
+  background: var(--rbi-paper);
   border: 1px solid var(--rbi-line);
-  border-left: 6px solid var(--rbi-amber);
-  border-radius: 18px;
-  box-shadow: var(--rbi-shadow);
-  box-sizing: border-box;
+  border-left: 3px solid var(--rbi-red);
+  border-radius: 0;
+    box-sizing: border-box;
 }
 .contact-card h2 {
-  font-family: fraunces, Georgia, serif !important;
+  font-family: var(--rbi-serif) !important;
   font-weight: 400;
   font-size: 38px;
   line-height: 1.1;
@@ -460,16 +535,15 @@ main form textarea {
   align-items: center;
   gap: 10px;
   padding: 12px 22px;
-  border-radius: 999px;
-  background: var(--rbi-forest);
-  color: #fffdf8 !important;
-  font-size: 16px;
-  font-weight: 600;
+  border-radius: 2px;
+  background: var(--rbi-red);
+  color: #ffffff !important;
+  font-size: 17px;
   text-decoration: none !important;
   transition: background 0.2s ease;
 }
 .contact-card__email:hover {
-  background: var(--rbi-amber);
+  background: var(--rbi-black);
 }
 @media (max-width: 760px) {
   .contact-card {
@@ -526,15 +600,11 @@ main form textarea {
 #comp-mb8jjs4m [data-hook="video-list-thumb-wrapper"] > div {
   display: flex;
   flex-direction: column;
-  background: #fffdf8;
+  background: var(--rbi-paper);
   border: 1px solid var(--rbi-line);
-  border-radius: 18px;
-  box-shadow: var(--rbi-shadow);
-  overflow: hidden;
+  border-radius: 0;
+    overflow: hidden;
   transition: transform 0.2s ease;
-}
-#comp-mb8jjs4m [data-hook="video-list-thumb-wrapper"] > div:hover {
-  transform: translateY(-2px);
 }
 #comp-mb8jjs4m [data-hook="thumbnail-cover"],
 #comp-mb8jjs4m [data-hook="thumbnail-cover"] > div,
@@ -596,7 +666,7 @@ main form textarea {
 
 /* --- About Us: the book link in the quote sits on a brown photo; amber was unreadable */
 #comp-mb8ky28j a {
-  color: #fffdf8 !important;
+  color: #ffffff !important;
   text-decoration: underline !important;
   text-decoration-thickness: 1px;
   text-underline-offset: 5px;
@@ -648,12 +718,8 @@ main form textarea {
   animation-delay: 60ms !important;
 }
 
-/* Cards: fade and rise as they scroll in (js/site.js adds .reveal / .is-revealed). */
-.reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 700ms var(--rbi-ease), transform 700ms var(--rbi-ease) !important;
-}
+/* Cards used to fade and rise as they scrolled in; the book look keeps them still. */
+.reveal,
 .reveal.is-revealed {
   opacity: 1;
   transform: none;
@@ -664,12 +730,9 @@ main form textarea {
 .contact-card__email,
 .act-button,
 #comp-mb8jjs4m [data-hook="video-list-thumb-wrapper"] > div {
-  transition: transform 0.25s var(--rbi-ease), box-shadow 0.25s var(--rbi-ease), background-color 0.2s ease;
+  transition: transform 0.25s var(--rbi-ease), border-color 0.2s ease, background-color 0.2s ease;
 }
-.podcast-link:focus-visible,
-#comp-mb8jjs4m button:focus-visible {
-  transform: translateY(-2px);
-}
+
 .contact-card__email:active,
 .act-button:active,
 .podcast-link:active {

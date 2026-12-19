@@ -1,6 +1,7 @@
 /* ===========================================================================
    Suggested Reading List page (reading-list/). Builds on css/activities.css
-   (.act sections, .act-card, .act-tag). Book "covers" are drawn in CSS.
+   (.act sections, .act-card, .act-tag). Book "covers" are drawn in CSS,
+   as cloth bindings.
    =========================================================================== */
 
 .rl-lede {
@@ -19,10 +20,9 @@
   margin: 0;
 }
 .rl-author__dates {
-  color: var(--act-amber);
-  font-size: 0.95rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  color: var(--act-red);
+  font-size: 1.05rem;
+  font-style: italic;
   margin: 6px 0 14px !important;
 }
 
@@ -33,12 +33,11 @@
   padding: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
+  gap: 48px 40px;
 }
 .rl-book {
   display: flex;
-  gap: 22px;
-  padding: 22px;
+  gap: 24px;
   height: 100%;
 }
 .rl-book__body {
@@ -58,12 +57,14 @@
   color: var(--act-muted);
   margin: 0 !important;
 }
+.rl-themes {
+  font-size: 0.95rem !important;
+}
 .rl-themes b {
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  margin-right: 4px;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--act-red);
+  margin-right: 2px;
 }
 
 /* CSS book cover */
@@ -72,7 +73,7 @@
   align-self: flex-start;
   width: 104px;
   aspect-ratio: 2 / 3;
-  border-radius: 4px 10px 10px 4px;
+  border-radius: 1px 3px 3px 1px;
   padding: 14px 10px 12px 16px;
   display: flex;
   flex-direction: column;
@@ -88,9 +89,8 @@
   line-height: 1.15;
 }
 .rl-cover__author {
-  font-size: 0.6rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 0.7rem;
+  font-style: italic;
   opacity: 0.85;
   border-top: 1px solid rgba(251, 244, 228, 0.4);
   padding-top: 6px;
@@ -98,7 +98,7 @@
 .rl-cover--1 { background: linear-gradient(160deg, #7a2e2a, #4e1c1a); }
 .rl-cover--2 { background: linear-gradient(160deg, #2f4a5c, #1c2e3a); }
 .rl-cover--3 { background: linear-gradient(160deg, #3d5a43, #24382a); }
-.rl-cover--4 { background: linear-gradient(160deg, #9c5b24, #6b3c15); }
+.rl-cover--4 { background: linear-gradient(160deg, #8a6a2e, #5c4417); }
 .rl-cover--5 { background: linear-gradient(160deg, #4a3d5c, #2c2438); }
 
 @media (max-width: 900px) {
@@ -109,7 +109,6 @@
 @media (max-width: 480px) {
   .rl-book {
     gap: 16px;
-    padding: 16px;
   }
   .rl-cover {
     width: 80px;

@@ -1,26 +1,34 @@
 /* ===========================================================================
-   Activities & Events page (copy-of-activities/): hand-written cards that
-   replace Wix's Upcoming Events, Past Events and Services sections.
+   Activities & Events page (copy-of-activities/), the home page's "next
+   reading" box, and the Reading List page: hand-written sections.
+
+   Set like a page of an annotated book: entries run down a single text
+   column, and each event's practical details (When, Where, Cost) sit
+   beside it in the right-hand margin as red reader's notes. On phones the
+   notes drop under the title, marked by a red rule.
    Uses the palette from css/modern.css (--rbi-*), with fallbacks.
    =========================================================================== */
 
 .act {
-  --act-paper: var(--rbi-paper, #faf6ee);
-  --act-card: #fffdf8;
-  --act-ink: var(--rbi-ink, #1e2620);
-  --act-muted: var(--rbi-muted, #4f5a50);
-  --act-amber: var(--rbi-amber, #9c5b24);
-  --act-forest: var(--rbi-forest, #1f2b24);
-  --act-line: rgba(30, 38, 32, 0.12);
-  --act-shadow: 0 1px 2px rgba(30, 38, 32, 0.06), 0 14px 34px -18px rgba(30, 38, 32, 0.3);
-  --act-serif: fraunces, Georgia, "Times New Roman", serif;
-  --act-sans: wfont_9c60e7_66e03b925280484cac6d3678b5b9d798, wf_66e03b925280484cac6d3678b, orig_dm_sans_24_pt_regular, "Helvetica Neue", Arial, sans-serif;
+  --act-paper: var(--rbi-paper, #ffffff);
+  --act-ink: var(--rbi-ink, #222222);
+  --act-black: var(--rbi-black, #000000);
+  --act-muted: var(--rbi-muted, #5c5c5c);
+  --act-red: var(--rbi-red, #a3271b);
+  --act-line: var(--rbi-line, #d9d7d2);
+  --act-serif: var(--rbi-serif, "Libre Caslon Text", Georgia, "Times New Roman", serif);
+  --act-margin: 15rem;   /* width of the margin-note column */
+  --act-gutter: 2.75rem; /* space between text and margin */
+
+  /* older names, used by css/reading-list.css */
+  --act-amber: var(--act-red);
+  --act-forest: var(--act-black);
 
   background: var(--act-paper);
   color: var(--act-ink);
-  font-family: var(--act-sans);
-  font-size: 17px;
-  line-height: 1.55;
+  font-family: var(--act-serif);
+  font-size: 18px;
+  line-height: 1.6;
   padding: 72px 24px;
   position: relative;
 }
@@ -33,7 +41,7 @@
   box-sizing: border-box;
 }
 .act__inner {
-  max-width: 1080px;
+  max-width: 1040px;
   margin: 0 auto;
 }
 
@@ -43,227 +51,232 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 16px;
-  border-bottom: 1px solid var(--act-line);
-  padding-bottom: 14px;
-  margin-bottom: 32px;
+  border-bottom: 1px solid var(--act-black);
+  padding-bottom: 12px;
+  margin-bottom: 40px;
 }
 .act h2 {
   font-family: var(--act-serif);
   font-weight: 400;
-  font-size: clamp(2rem, 4vw, 2.75rem);
-  line-height: 1.1;
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  line-height: 1.15;
   letter-spacing: -0.01em;
+  color: var(--act-black);
   margin: 0;
 }
 .act__count {
   color: var(--act-muted);
-  font-size: 0.95rem;
+  font-style: italic;
+  font-size: 1rem;
   margin: 0;
 }
 .act h3 {
   font-family: var(--act-serif);
-  font-weight: 500;
-  font-size: 1.35rem;
+  font-weight: 400;
+  font-size: 1.5rem;
   line-height: 1.25;
-  margin: 0 0 4px;
+  color: var(--act-black);
+  margin: 0 0 14px;
+  text-wrap: balance;
 }
 .act p {
-  margin: 0 0 10px;
+  margin: 0 0 12px;
 }
 .act a {
-  color: var(--act-amber);
+  color: var(--act-red);
   text-decoration: underline;
+  text-decoration-thickness: 1px;
   text-underline-offset: 3px;
   overflow-wrap: anywhere;
 }
 .act a:hover {
-  color: var(--act-ink);
+  color: var(--act-black);
 }
 
-/* Shared card */
+/* Entries are text on the page, not boxes */
 .act-card {
-  background: var(--act-card);
-  border: 1px solid var(--act-line);
-  border-radius: 18px;
-  box-shadow: var(--act-shadow);
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
 }
 
-/* Date badge */
-.act-date {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  width: 92px;
-  min-height: 100px;
-  border-radius: 14px;
-  background: var(--act-forest);
-  color: #fffdf8;
-  text-align: center;
-  line-height: 1.1;
-  padding: 10px 6px;
-}
-.act-date__month {
-  font-size: 0.8rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-.act-date__day {
-  font-family: var(--act-serif);
-  font-size: 2.4rem;
-  margin: 2px 0;
-}
-.act-date__year {
-  font-size: 0.85rem;
-  opacity: 0.85;
-}
-
-/* Small labelled facts: time, place, cost */
-.act-facts {
-  list-style: none;
-  margin: 12px 0;
-  padding: 0;
-  display: grid;
-  gap: 6px;
-}
-.act-facts li {
-  display: grid;
-  grid-template-columns: 4.5rem 1fr;
-  gap: 10px;
-}
-.act-facts b {
+/* Kind of event ("Play reading", "Next event") */
+.act-tag {
+  display: block;
+  font-style: italic;
+  font-size: 1rem;
   color: var(--act-muted);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  padding-top: 0.2em;
+  margin-bottom: 4px;
 }
 .act-sub {
   color: var(--act-muted);
   font-style: italic;
+  margin-top: -8px !important;
 }
 .act-note {
-  color: var(--act-muted);
-  font-size: 1rem;
-}
-.act-tag {
-  display: inline-block;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--act-amber);
-  margin-bottom: 6px;
+  color: var(--act-ink);
 }
 
-/* --- Upcoming --------------------------------------------------------------- */
-.act-featured {
+/* --- Date: set like a calendar leaf in the left column -------------------- */
+.act-date {
   display: flex;
-  gap: 28px;
+  flex-direction: column;
   align-items: flex-start;
-  padding: 28px;
-  border-left: 6px solid var(--act-amber);
+  flex: none;
+  margin: 0;
+  color: var(--act-black);
+  line-height: 1.1;
 }
-.act-featured .act-date {
-  background: var(--act-amber);
-  width: 104px;
-  min-height: 112px;
+.act-date__month,
+.act-date__year {
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--act-muted);
+}
+.act-date__day {
+  font-size: 3.5rem;
+  line-height: 1;
+  margin: 2px 0 4px;
+  font-variant-numeric: lining-nums;
+}
+
+/* --- Margin notes: When / Where / Cost ------------------------------------ */
+.act-facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.act-facts li {
+  margin: 0 0 12px;
+}
+.act-facts b {
+  display: block;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--act-red);
+}
+.act-facts span {
+  display: block;
+  color: var(--act-ink);
+}
+
+/* An entry's text: main column on the left, notes in the margin on the right.
+   The empty last row (1fr) takes up any extra height when the notes run
+   longer than the text, so the text never spreads apart. */
+.act-featured > div,
+.act-event__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--act-margin);
+  grid-template-rows: repeat(6, auto) 1fr;
+  column-gap: var(--act-gutter);
+  align-items: start;
+  min-width: 0;
+}
+.act-featured > div > *,
+.act-event__body > * {
+  grid-column: 1;
+}
+.act-featured > div > .act-facts,
+.act-event__body > .act-facts {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  padding-top: 6px;
+}
+
+/* --- Upcoming: the featured entry ----------------------------------------- */
+.act-featured {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 0 1.5rem;
+  align-items: start;
 }
 .act-featured h3 {
-  font-size: 1.75rem;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  line-height: 1.15;
 }
-.act-button {
-  display: inline-block;
-  margin-top: 8px;
-  padding: 12px 22px;
-  border-radius: 999px;
-  background: var(--act-forest);
-  color: #fffdf8 !important;
-  font-weight: 600;
-  text-decoration: none !important;
-  transition: background 0.2s ease;
-}
-.act-button:hover {
-  background: var(--act-amber);
+.act-featured .act-tag {
+  color: var(--act-red);
 }
 
-/* --- Past events ------------------------------------------------------------ */
+.act-button {
+  display: inline-block;
+  justify-self: start;
+  margin-top: 10px;
+  padding: 11px 22px 12px;
+  border-radius: 2px;
+  background: var(--act-red);
+  color: #ffffff !important;
+  font-size: 1.05rem;
+  line-height: 1.2;
+  text-decoration: none !important;
+  transition: background-color 0.2s ease;
+}
+.act-button:hover {
+  background: var(--act-black);
+}
+
+/* --- Past events: one entry per row, divided by a rule --------------------- */
 .act-past {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
+}
+.act-past > li {
+  border-top: 1px solid var(--act-line);
+  padding: 32px 0;
+}
+.act-past > li:first-child {
+  border-top: 0;
+  padding-top: 0;
 }
 .act-event {
-  display: flex;
-  gap: 20px;
-  padding: 20px;
-  height: 100%;
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 0 1.5rem;
+  align-items: start;
 }
+/* Small photo, with its date as a caption underneath */
 .act-event__photo {
-  position: relative;
-  flex: none;
-  align-self: flex-start;
-  width: 120px;
+  margin: 0;
 }
 .act-event__photo img {
   display: block;
-  width: 120px;
-  height: 120px;
+  width: 7rem;
+  height: 7rem;
   object-fit: cover;
-  border-radius: 14px;
+  filter: grayscale(0.35);
 }
 .act-event__photo .act-date {
-  position: absolute;
-  left: 50%;
-  bottom: -14px;
-  transform: translateX(-50%);
-  width: auto;
-  min-height: 0;
-  flex-direction: row;
-  gap: 5px;
-  padding: 5px 10px;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  white-space: nowrap;
-  box-shadow: 0 4px 10px -4px rgba(0, 0, 0, 0.4);
+  display: block;
+  margin-top: 8px;
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--act-muted);
 }
-.act-event__photo .act-date__day {
-  font-family: inherit;
+.act-event__photo .act-date span {
   font-size: inherit;
+  font-style: inherit;
+  color: inherit;
   margin: 0;
-}
-.act-event__photo .act-date__month,
-.act-event__photo .act-date__year {
-  font-size: inherit;
-  letter-spacing: 0.04em;
-  opacity: 1;
-}
-.act-event__body {
-  min-width: 0;
+  line-height: 1.3;
 }
 .act-event h3 {
-  font-size: 1.25rem;
-}
-.act-event .act-facts {
-  font-size: 1rem;
+  font-size: 1.375rem;
 }
 
-/* --- Services --------------------------------------------------------------- */
+/* --- Services: three plates with captions ---------------------------------- */
 .act-services {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  gap: 40px 32px;
 }
 .act-service {
-  overflow: hidden;
   height: 100%;
 }
 .act-service img {
@@ -273,105 +286,32 @@
   object-fit: cover;
 }
 .act-service__body {
-  padding: 20px 22px 24px;
+  padding: 16px 0 0;
 }
 .act-service h3 {
+  font-size: 1.375rem;
   margin-bottom: 8px;
 }
 .act-service p {
   font-size: 1rem;
   margin: 0;
 }
-
-/* --- Narrower screens ----------------------------------------------------- */
-@media (max-width: 900px) {
-  .act-past {
-    grid-template-columns: 1fr;
-  }
-  .act-services {
-    grid-template-columns: 1fr;
-    max-width: 560px;
-  }
-}
-@media (max-width: 560px) {
-  .act {
-    padding: 48px 16px;
-  }
-  .act__head {
-    flex-direction: column;
-    gap: 4px;
-  }
-  .act-featured {
-    flex-direction: column;
-    gap: 18px;
-    padding: 22px 20px;
-  }
-  .act-featured .act-date {
-    flex-direction: row;
-    gap: 8px;
-    width: auto;
-    min-height: 0;
-    padding: 8px 16px;
-    border-radius: 999px;
-  }
-  .act-featured .act-date__day {
-    font-family: inherit;
-    font-size: inherit;
-    margin: 0;
-  }
-  .act-featured .act-date__month,
-  .act-featured .act-date__year {
-    font-size: inherit;
-  }
-  .act-event {
-    flex-direction: column;
-    gap: 26px;
-    padding: 16px;
-  }
-  .act-event__photo,
-  .act-event__photo img {
-    width: 100%;
-  }
-  .act-event__photo img {
-    height: 160px;
-  }
-  .act-event__photo .act-date {
-    left: 12px;
-    transform: none;
-  }
-  .act-facts li {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-}
-
-/* Podcast Series: its two themes as a short list */
 .act-service__list {
   margin: 10px 0 0;
-  padding: 0;
-  list-style: none;
+  padding: 0 0 0 1.1em;
   font-size: 1rem;
 }
 .act-service__list li {
-  position: relative;
-  padding-left: 18px;
   margin-bottom: 6px;
 }
-.act-service__list li::before {
-  content: "";
-  position: absolute;
-  left: 2px;
-  top: 0.6em;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--act-amber);
+.act-service__list li::marker {
+  color: var(--act-red);
 }
 
 /* --- Home page "Join Our Next Reading" box (index.html) -------------------- */
 .act--home {
-  padding-top: 56px;
-  padding-bottom: 24px;
+  padding-top: 64px;
+  padding-bottom: 32px;
 }
 .act-actions {
   display: flex;
@@ -384,17 +324,96 @@
   margin-top: 0;
 }
 .act-link {
-  color: var(--act-amber) !important;
-  font-weight: 600;
+  color: var(--act-red) !important;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 .act-link:hover {
-  color: var(--act-forest) !important;
+  color: var(--act-black) !important;
 }
 /* Wix places home page sections on a fixed grid, which would push the box to the
    bottom. Stack that container's sections in page order instead. */
 :has(> .act--home) {
   display: flex !important;
   flex-direction: column;
+}
+
+/* --- Narrower screens: notes move under the title ------------------------- */
+@media (max-width: 900px) {
+  .act {
+    --act-margin: 12rem;
+    --act-gutter: 2rem;
+  }
+  .act-services {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+  }
+}
+@media (max-width: 700px) {
+  .act {
+    padding: 48px 18px;
+  }
+  .act__head {
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 28px;
+  }
+  .act-featured,
+  .act-event {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .act-featured > div,
+  .act-event__body {
+    display: flex;
+    flex-direction: column;
+  }
+  /* Notes sit right after the title, marked by a red rule */
+  .act-featured > div > *,
+  .act-event__body > * {
+    order: 3;
+  }
+  .act-featured > div > .act-tag,
+  .act-event__body > .act-tag {
+    order: 0;
+  }
+  .act-featured > div > h3,
+  .act-event__body > h3 {
+    order: 1;
+  }
+  .act-event__body > .act-sub {
+    order: 1;
+    margin-top: -8px !important;
+  }
+  .act-featured > div > .act-facts,
+  .act-event__body > .act-facts {
+    order: 2;
+    padding: 2px 0 2px 14px;
+    margin: 0 0 16px;
+    border-left: 2px solid var(--act-red);
+    font-size: 0.95rem;
+  }
+  .act-facts li:last-child {
+    margin-bottom: 0;
+  }
+  /* Date in one line: "Jan 7 2027" */
+  .act-featured .act-date {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .act-featured .act-date__day {
+    font-size: 2.25rem;
+    margin: 0;
+    order: -1;
+  }
+  .act-event__photo {
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+  }
+  .act-event__photo img {
+    width: 5.5rem;
+    height: 5.5rem;
+  }
 }
